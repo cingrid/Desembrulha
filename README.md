@@ -33,7 +33,7 @@ Outros comandos: `npm run teste` (regras do formulário), `npm run tipos` (confe
 
 ## No ar
 
-O projeto `desembrulha` da Vercel está ligado a este repositório. Cada envio para a branch `main` atualiza o site. Antes de montar o site, o deploy roda `banco/preparar.mjs`, que cria as tabelas que faltarem no banco Neon.
+O projeto `desembrulha` da Vercel está ligado a este repositório. Cada envio para a branch `main` atualiza o site. Antes de montar o site, o deploy roda `banco/preparar.mjs`, que cria as tabelas que faltarem no banco Neon. O site e o banco rodam em São Paulo (`vercel.json`).
 
 ## Variáveis
 

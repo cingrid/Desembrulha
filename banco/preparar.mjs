@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 
-const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+const url = (process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL)?.replace('sslmode=require', 'sslmode=verify-full');
 if (!url) {
   console.error('Falta a variável DATABASE_URL (no computador, ela fica no arquivo .env.local).');
   process.exit(1);

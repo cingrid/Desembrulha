@@ -1,6 +1,6 @@
 import 'server-only';
 import { livrosDoSite } from './pacotes';
-import { chaveLivro, simples } from './regras';
+import { arrumarAchados, simples } from './regras';
 import type { LivroAchado } from './tipos';
 
 const ESPERA = 3500; // milissegundos: depois disso a busca segue sem aquela fonte
@@ -50,19 +50,10 @@ async function openLibrary(q: string): Promise<LivroAchado[]> {
 /** Procura nas três fontes ao mesmo tempo. Se uma falhar, as outras respondem. */
 export async function buscarLivros(busca: string): Promise<LivroAchado[]> {
   const fontes = await Promise.allSettled([livrosDoSite(simples(busca)), googleBooks(busca), openLibrary(busca)]);
-  const achados = new Map<string, LivroAchado>();
+  const achados: LivroAchado[] = [];
   for (const f of fontes) {
-    if (f.status === 'rejected') {
-      console.warn('Uma busca de livros falhou:', f.reason?.message);
-      continue;
-    }
-    for (const l of f.value) {
-      if (!l.titulo) continue;
-      const chave = chaveLivro(l.titulo, l.autor);
-      const antes = achados.get(chave);
-      if (!antes) achados.set(chave, l);
-      else if (!antes.capa && l.capa) antes.capa = l.capa;
-    }
+    if (f.status === 'fulfilled') achados.push(...f.value);
+    else console.warn('Uma busca de livros falhou:', f.reason?.message);
   }
-  return [...achados.values()].slice(0, QUANTOS);
+  return arrumarAchados(busca, achados).slice(0, QUANTOS);
 }

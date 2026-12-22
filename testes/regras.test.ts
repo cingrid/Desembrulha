@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { arroba, capaPermitida, chaveLivro, conferir, contaTitulo } from '../lib/regras.ts';
+import { arroba, arrumarAchados, capaPermitida, chaveLivro, conferir, contaTitulo } from '../lib/regras.ts';
 
 const base = { titulo: 'Dom Casmurro', autor: 'Machado de Assis', resenha: 'Um narrador que jura contar a verdade.', papel: 'esquilos' };
 const aviso = (extra: object) => { const r = conferir({ ...base, ...extra }); return r.ok ? null : r.aviso; };
@@ -43,4 +43,14 @@ test('arroba válida', () => {
   assert.equal(arroba('@leituramanifesta'), 'leituramanifesta');
   assert.equal(arroba('Ana Maria'), null);
   assert.equal(arroba('<script>'), null);
+});
+test('arruma os livros achados: junta repetido, ordena e tira o que não tem a ver', () => {
+  const l = (titulo: string, autor: string, capa: string | null = null) => ({ titulo, autor, capa });
+  const areia = arrumarAchados('capitaes da areia', [l('Capitães da Areia', 'Jorge Leal Amado de Faria', 'c1'), l('Jorge Amado', 'Maria da Conceição Coelho', 'c2'), l('Capitães da areia', 'Jorge Amado')]);
+  assert.deepEqual(areia, [l('Capitães da Areia', 'Jorge Amado', 'c1')]);
+  const meia = arrumarAchados('a biblioteca da meia-noite', [l('The Midnight Library', 'Matt Haig', 'a'), l('A Biblioteca da Meia Noite', 'Matt Haig', 'b'), l('Evangelho Eterno III', '', 'c'), l('Os Mist\uFFFDrios', 'X')]);
+  assert.deepEqual(meia.map((x) => x.titulo), ['A Biblioteca da Meia Noite']);
+  assert.equal(arrumarAchados('harry pot', [l('Harry Potter e a pedra filosofal', 'J. K. Rowling')]).length, 1);
+  assert.equal(arrumarAchados('machado de assis', [l('Dom Casmurro', 'Machado de Assis'), l('Quincas Borba', 'Machado de Assis')]).length, 2);
+  assert.equal(arrumarAchados('midnight', [l('A Biblioteca da Meia Noite', 'Matt Haig', 'b')]).length, 1, 'sem nenhum bom, mostra o que veio');
 });

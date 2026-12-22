@@ -9,7 +9,7 @@
   linear-gradient(105deg, rgb(255 255 255 / .1), transparent 45%, rgb(0 0 0 / .1)); }
 .contracapa { inset: 0; overflow: hidden; background: var(--fundo); color: var(--tinta-capa); border-radius: .9cqw .6cqw .6cqw .9cqw; transform: rotateY(180deg) translateZ(calc(var(--grosso) / 2)); }
 .contracapa i { position: absolute; left: 0; right: 0; top: 24%; height: 44%; background: center / 60cqw; }
-.contracapa b { position: absolute; left: 8cqw; bottom: 8cqw; font-size: 13cqw; font-stretch: 100%; font-weight: 900; line-height: 1; }
+.contracapa b { position: absolute; left: 8cqw; bottom: 8cqw; font-size: 12cqw; font-stretch: 100%; font-weight: 900; line-height: .95; text-align: left; }
 .lombada { left: calc(50% - var(--grosso) / 2); top: 0; width: var(--grosso); height: 100%; background: linear-gradient(90deg, rgb(0 0 0 / .3), transparent 30% 70%, rgb(0 0 0 / .3)), var(--fundo); color: var(--tinta-capa); transform: rotateY(-90deg) translateZ(50cqw); display: flex; align-items: center; justify-content: center; }
 .lombada span { writing-mode: vertical-rl; max-height: 86%; overflow: hidden; white-space: nowrap; font-size: 6.4cqw; font-stretch: 70%; font-weight: 900; }
 /* as folhas ficam um pouco para dentro da capa */
