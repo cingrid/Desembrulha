@@ -11,7 +11,7 @@ export type PacoteFechado = {
 };
 
 /** O que só chega ao navegador quando a pessoa começa a rasgar. */
-export type LivroRevelado = { titulo: string; autor: string; capa: string | null; amazon: string };
+export type LivroRevelado = { titulo: string; autor: string; capa: string | null; amazon: string; afiliado: boolean };
 
 /** Um resultado da busca de livros. */
 export type LivroAchado = { titulo: string; autor: string; capa: string | null };

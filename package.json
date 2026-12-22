@@ -1,10 +1,11 @@
 {
-  "name": "embrulho",
+  "name": "me-indica-um-livro",
   "version": "1.0.0",
   "description": "Escolha seu próximo livro sem ver a capa",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "node banco/preparar.mjs && next build",
     "start": "next start",
     "banco": "node --env-file-if-exists=.env.local banco/preparar.mjs",
     "teste": "node --test testes/*.test.ts",

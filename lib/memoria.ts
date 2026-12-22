@@ -6,7 +6,7 @@ import type { Papel } from './papeis';
 export type Rasgado = { pacote: string; livro: string; papel: Papel; titulo: string; autor: string };
 export type Memoria = { rasgados: Rasgado[]; lidos: string[]; meus: string[]; apelido: string; mudo: boolean };
 
-const CHAVE = 'embrulho:v1';
+const CHAVE = 'meindicaumlivro:v1';
 const VAZIA: Memoria = { rasgados: [], lidos: [], meus: [], apelido: '', mudo: false };
 let atual: Memoria | null = null;
 const ouvintes = new Set<() => void>();

@@ -1,4 +1,4 @@
-# embrulho
+# Me Indica Um Livro
 
 Escolha seu próximo livro sem ver a capa. Uma pessoa embrulha um livro com uma resenha curta, sem dizer o título. Outra escolhe pela resenha, rasga o papel e descobre o livro.
 
@@ -24,20 +24,24 @@ Precisa de Node 22 ou mais novo e de um banco Postgres.
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha DATABASE_URL e SEGREDO
-npm run banco                # cria as tabelas e os seis primeiros pacotes
+cp .env.example .env.local   # preencha DATABASE_URL
+npm run banco                # cria as tabelas e, se o banco estiver vazio, os seis primeiros pacotes
 npm run dev                  # abre em http://localhost:3000
 ```
 
 Outros comandos: `npm run teste` (regras do formulário), `npm run tipos` (confere os tipos), `npm run build` (versão final).
+
+## No ar
+
+O projeto `desembrulha` da Vercel está ligado a este repositório. Cada envio para a branch `main` atualiza o site. Antes de montar o site, o deploy roda `banco/preparar.mjs`, que cria as tabelas que faltarem no banco Neon.
 
 ## Variáveis
 
 | Nome | Obrigatória | Para que serve |
 | --- | --- | --- |
 | `DATABASE_URL` | sim | Endereço do banco |
-| `SEGREDO` | sim, no ar | Embaralha o IP usado no limite de envios. Gere com `openssl rand -hex 32` |
-| `AMAZON_TAG` | para receber comissão | Seu ID de associado da Amazon |
+| `SEGREDO` | não | Embaralha o IP usado no limite de envios. Sem ele, o site usa o endereço do banco |
+| `AMAZON_TAG` | para receber comissão | Seu ID de associado da Amazon. Sem ele, o site não diz que o link é de afiliado |
 | `SITE_URL` | não na Vercel | Endereço do site, usado na imagem do post |
 | `GOOGLE_BOOKS_KEY` | não | Melhora a busca de livros brasileiros. Sem ela, só a Open Library é usada |
 

@@ -272,7 +272,7 @@ export const Pacote = memo(function Pacote({ pacote, ativo = true, jaAberto = fa
           {aviso && !livro && <p className={s.vai}>{aviso}</p>}
           {livro && (
             <div className={s.linha}>
-              <a className={`rotulo preto ${s.comprar}`} href={livro.amazon} target="_blank" rel="sponsored noopener">Comprar na Amazon<small>link de afiliado: o site ganha comissão</small></a>
+              <a className={`rotulo preto ${s.comprar}`} href={livro.amazon} target="_blank" rel="sponsored noopener">Comprar na Amazon{livro.afiliado && <small>link de afiliado: o site ganha comissão</small>}</a>
               <button type="button" className={`rotulo ${s.jaLi}`} aria-pressed={lido} onClick={() => alternarLido(pacote.livro)}>{lido ? 'Lido ✓' : 'Já li'}</button>
             </div>
           )}

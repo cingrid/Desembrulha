@@ -85,7 +85,7 @@
 .regras > p { flex: 2 1 320px; font-size: max(28px, 3cqw); font-stretch: 60%; font-weight: 900; line-height: 1.02; }
 .regras > div { flex: 1 1 280px; font-size: 15px; font-stretch: 95%; line-height: 1.45; }
 .regras a { display: inline-block; margin-top: 6px; padding: 12px 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
-.assinatura { margin-top: max(28px, 5cqw); font-size: 26.736cqw; font-stretch: 57%; font-weight: 900; line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
+.assinatura { margin-top: max(28px, 5cqw); font-size: 16.7cqw; font-stretch: 50%; font-weight: 900; line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
 
 @media (max-width: 560px), (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .faixa { padding-inline: 16px; } .borda { height: 120px; }
@@ -105,5 +105,5 @@
   .embrulhe h2 b:nth-child(1) { font-size: 28.2cqw; font-stretch: 90%; line-height: 1.02; } .embrulhe h2 b:nth-child(2) { font-size: 21cqw; font-stretch: 54%; line-height: .95; letter-spacing: 0; }
   .formulario, .conte .faixa { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .conte .faixa { padding-block: 56px 64px; } .conte h2 { font-size: 28.2cqw; font-stretch: 52%; } .conte h2 span + span { font-stretch: 79%; line-height: .9; }
-  .assinatura { font-size: 30.7cqw; font-stretch: 52%; }
+  .assinatura { font-size: 31cqw; } .assinatura span { display: block; } .assinatura span:first-child { font-stretch: 52%; } .assinatura span:last-child { font-stretch: 61%; }
 }

@@ -1,4 +1,5 @@
 'use client';
+import { Marca } from '@/componentes/Marca';
 import { useState } from 'react';
 import Link from 'next/link';
 import type { Card } from '@/lib/frases';
@@ -23,11 +24,11 @@ export function PacoteSozinho({ pacote, card, por }: { pacote: PacoteFechado; ca
       <Pacote
         key={jaAberto ? 'aberto' : 'fechado'} pacote={pacote} jaAberto={jaAberto ?? false} aoMudar={setMomento}
         topo={convite && <p className={s.convite} data-longo={convite.length > 48 || undefined}>{convite}</p>}
-        pe={card && <Link href="/" className={`rotulo ${s.oQue}`}>O que é o embrulho?</Link>}
+        pe={card && <Link href="/" className={`rotulo ${s.oQue}`}>O que é este site?</Link>}
       />
       {!convite && momento === 'fechado' && !jaAberto && (
         <header className={s.topo}>
-          <Link href="/" className="rotulo preto marca">embrulho</Link>
+          <Marca />
           <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/mural" className="rotulo topo-link">Ver todos</Link></nav>
         </header>
       )}

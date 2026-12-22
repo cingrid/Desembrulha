@@ -1,10 +1,11 @@
-// Cria as tabelas e coloca os seis primeiros pacotes. Pode rodar mais de uma vez: não repete nada.
+// Cria as tabelas e coloca os seis primeiros pacotes. Na Vercel, roda sozinho a cada deploy.
+// Os seis só entram quando o banco está vazio, para não voltarem depois que você apagar algum.
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 
-const url = process.env.DATABASE_URL;
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 if (!url) {
-  console.error('Falta DATABASE_URL no arquivo .env.local.');
+  console.error('Falta a variável DATABASE_URL (no computador, ela fica no arquivo .env.local).');
   process.exit(1);
 }
 
@@ -24,7 +25,8 @@ const banco = new pg.Client({ connectionString: url });
 await banco.connect();
 try {
   await banco.query(await readFile(new URL('./esquema.sql', import.meta.url), 'utf8'));
-  for (const [id, titulo, autor, papel, resenha] of sementes) {
+  const vazio = (await banco.query('select not exists (select 1 from pacotes) as sim')).rows[0].sim;
+  for (const [id, titulo, autor, papel, resenha] of vazio ? sementes : []) {
     const { rows } = await banco.query(
       `insert into livros (id, chave, titulo, autor) values ($1, $2, $3, $4)
        on conflict (chave) do update set titulo = livros.titulo returning id`,

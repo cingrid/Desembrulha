@@ -9,7 +9,7 @@ const QUANTOS = 5;
 async function json(url: URL): Promise<any> {
   const r = await fetch(url, {
     signal: AbortSignal.timeout(ESPERA),
-    headers: { 'User-Agent': `embrulho (${process.env.SITE_URL || 'site de livros'})` },
+    headers: { 'User-Agent': `Me Indica Um Livro (${process.env.SITE_URL || 'site de livros'})` },
     next: { revalidate: 86_400 }, // a mesma busca no mesmo dia não sai do servidor
   });
   if (!r.ok) throw new Error(`${url.hostname} respondeu ${r.status}`);

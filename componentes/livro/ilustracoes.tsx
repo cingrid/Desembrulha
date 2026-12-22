@@ -1,4 +1,4 @@
-// Capas ilustradas dos seis livros que já vêm no site. Desenhos feitos para o embrulho.
+// Capas ilustradas dos seis livros que já vêm no site. Desenhos feitos para o site.
 import type { ReactNode } from 'react';
 
 const T = '#15110F', C = '#FFF6E4', R = '#F0401F', V = '#0B5A3E', P = '#FF9EC0', Y = '#FFC814', S = '#9CCBFF', A = '#2440D6';

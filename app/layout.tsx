@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { NOME } from '@/componentes/Marca';
 import './globals.css';
 
 const fonte = localFont({ src: './fontes/anybody-latin-standard-normal.woff2', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '50% 150%' }], variable: '--fonte', display: 'swap' });
@@ -10,9 +11,9 @@ const descricao = 'Alguém leu, gostou e embrulhou. Escolha pela resenha e rasgu
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: 'embrulho: tem um livro aqui dentro', template: '%s | embrulho' },
+  title: { default: `${NOME}: rasgue e descubra`, template: `%s | ${NOME}` },
   description: descricao,
-  openGraph: { siteName: 'embrulho', locale: 'pt_BR', type: 'website', title: 'Tem um livro aqui dentro', description: descricao, images: [{ url: '/cards/desconhecido.jpg', width: 1200, height: 628, alt: 'Um desconhecido escolheu meu livro. E o seu?' }] },
+  openGraph: { siteName: NOME, locale: 'pt_BR', type: 'website', title: 'Tem um livro aqui dentro', description: descricao, images: [{ url: '/cards/desconhecido.jpg', width: 1200, height: 628, alt: 'Um desconhecido escolheu meu livro. E o seu?' }] },
   twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#15110F' };

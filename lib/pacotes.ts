@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomInt } from 'node:crypto';
 import { banco } from './banco';
-import { linkAmazon } from './amazon';
+import { linkAmazon, temAfiliado } from './amazon';
 import type { Papel } from './papeis';
 import { chaveLivro, type Envio } from './regras';
 import type { Leva, LivroRevelado, PacoteFechado } from './tipos';
@@ -51,7 +51,7 @@ export async function livroDoPacote(id: string): Promise<LivroRevelado | null> {
     `select l.titulo, l.autor, l.capa from pacotes p join livros l on l.id = p.livro_id where p.id = $1 and not p.escondido`,
     [id],
   );
-  return rows[0] ? { ...rows[0], amazon: linkAmazon(rows[0].titulo, rows[0].autor) } : null;
+  return rows[0] ? { ...rows[0], amazon: linkAmazon(rows[0].titulo, rows[0].autor), afiliado: temAfiliado() } : null;
 }
 
 export async function guardarPacote(e: Envio): Promise<PacoteFechado> {

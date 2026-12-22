@@ -1,3 +1,4 @@
+import { Marca } from '@/componentes/Marca';
 import Link from 'next/link';
 import { FormularioHome } from '@/componentes/home/FormularioHome';
 import { vitrine } from '@/lib/pacotes';
@@ -16,7 +17,7 @@ export default async function Home() {
   return (
     <div className={s.home}>
       <header className={s.topo}>
-        <span className="rotulo preto marca">embrulho</span>
+        <Marca link={false} />
         <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><a href="#embrulhar" className="rotulo topo-link">Embrulhar um livro</a></nav>
       </header>
 
@@ -81,11 +82,11 @@ export default async function Home() {
           <div className={s.regras}>
             <p>Não diga o título. Não ofenda ninguém. Só embrulhe livro que você leu.</p>
             <div>
-              <p>Os botões de compra levam para a Amazon com link de afiliado. Se você comprar, o site ganha uma comissão. Como um Associado Amazon, ganho com compras qualificadas.</p>
+              <p>{process.env.AMAZON_TAG ? 'Os botões de compra levam para a Amazon com link de afiliado. Se você comprar, o site ganha uma comissão. Como um Associado Amazon, ganho com compras qualificadas.' : 'Os botões de compra levam para a Amazon.'}</p>
               <p className="celular"><Link href="/papeis">Ver meus papéis</Link></p>
             </div>
           </div>
-          <p className={s.assinatura} aria-hidden="true">embrulho</p>
+          <p className={s.assinatura} aria-hidden="true"><span>me indica</span> <span>um livro</span></p>
         </div>
       </footer>
     </div>

@@ -1,3 +1,4 @@
+import { NOME } from '@/componentes/Marca';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -18,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const titulo = `“${pacote.resenha}”`;
   const descricao = 'Que livro é esse? Rasgue o pacote para descobrir.';
   const images = [{ url: `/cards/${card}.jpg`, width: 1200, height: 628, alt: descricao }];
-  return { title: { absolute: titulo }, description: descricao, openGraph: { title: titulo, description: descricao, images, type: 'website', locale: 'pt_BR', siteName: 'embrulho' }, twitter: { card: 'summary_large_image' } };
+  return { title: { absolute: titulo }, description: descricao, openGraph: { title: titulo, description: descricao, images, type: 'website', locale: 'pt_BR', siteName: NOME }, twitter: { card: 'summary_large_image' } };
 }
 
 export default async function PaginaPacote({ params, searchParams }: Props) {

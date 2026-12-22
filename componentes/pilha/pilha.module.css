@@ -3,8 +3,8 @@
 .topo { position: absolute; z-index: 9; left: var(--e); right: var(--d); top: var(--t); display: flex; justify-content: space-between; pointer-events: none; }
 .topo a { pointer-events: auto; }
 .topo nav { display: flex; gap: 8px; }
-@media (max-width: 430px) { .topo a:first-child:global(.marca) { padding-inline: 10px; font-size: 21px; } .topo :global(.topo-link) { padding-inline: 9px; font-size: 13px; } }
-@media (max-width: 345px) { .topo a:first-child:global(.marca) { padding-inline: 8px; font-size: 17px; } .topo nav { gap: 5px; } .topo :global(.topo-link) { padding-inline: 7px; } }
+@media (max-width: 374px) { .topo nav { gap: 6px; } }
+@media (max-width: 345px) { .topo a:first-child:global(.marca) { font-size: 17px; padding-inline: 9px; } }
 .mais { position: absolute; z-index: 9; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); height: 32px; padding: 2px 12px 0; background: var(--rosa); font-size: 14px; font-stretch: 95%; font-weight: 800; }
 .mais::before { content: ''; position: absolute; inset: -16px -40px; }
 .espera { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; background: url(/papeis/marmore/pacote.webp) center / cover; }

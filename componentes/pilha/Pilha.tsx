@@ -1,4 +1,5 @@
 'use client';
+import { Marca } from '@/componentes/Marca';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Pacote, type Momento } from '@/componentes/pacote/Pacote';
@@ -112,7 +113,7 @@ export function Pilha() {
       ))}
       {!presa && (
         <header className={s.topo}>
-          <Link href="/" className="rotulo preto marca">embrulho</Link>
+          <Marca />
           <nav><Link href="/mural" className="rotulo topo-link">Ver todos</Link><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/embrulhar" className="rotulo topo-link">Embrulhar<span className="computador">&nbsp;um livro</span></Link></nav>
         </header>
       )}

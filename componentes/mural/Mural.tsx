@@ -1,4 +1,5 @@
 'use client';
+import { Marca } from '@/componentes/Marca';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useMemoria } from '@/lib/memoria';
@@ -56,7 +57,7 @@ export function Mural() {
   return (
     <div className={s.mural}>
       <header className={s.topo}>
-        <Link href="/" className="rotulo preto marca">embrulho</Link>
+        <Marca />
         <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/embrulhar" className="rotulo topo-link">Embrulhar um livro</Link></nav>
       </header>
       <main>

@@ -1,4 +1,5 @@
 'use client';
+import { Marca } from '@/componentes/Marca';
 import Link from 'next/link';
 import { useMemoria } from '@/lib/memoria';
 import { ehPapel, PAPEIS } from '@/lib/papeis';
@@ -13,7 +14,7 @@ export function Papeis() {
   return (
     <main className={s.tela}>
       <header>
-        <Link href="/" className="rotulo preto marca">embrulho</Link>
+        <Marca />
         {memoria && <span className={`rotulo amarelo ${s.conta}`}>{lista.length} {lista.length === 1 ? 'papel' : 'papéis'}</span>}
       </header>
       {memoria && lista.length === 0 ? (
