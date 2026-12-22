@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { Analytics } from '@vercel/analytics/next';
 import { NOME } from '@/componentes/Marca';
 import './globals.css';
 
@@ -21,7 +22,10 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 export default function Raiz({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${fonte.variable} ${fonteExt.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
