@@ -1,0 +1,24 @@
+.pilha { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--tinta); container-type: size; }
+.folha { position: absolute; inset: 0; transition: transform .46s cubic-bezier(.3,.9,.3,1); box-shadow: 0 -3px 3px rgb(20 8 4 / .35), 0 -16px 28px rgb(20 8 4 / .45); will-change: transform; }
+.topo { position: absolute; z-index: 9; left: var(--e); right: var(--d); top: var(--t); display: flex; justify-content: space-between; pointer-events: none; }
+.topo a { pointer-events: auto; }
+.topo nav { display: flex; gap: 8px; }
+@media (max-width: 430px) { .topo a:first-child:global(.marca) { padding-inline: 10px; font-size: 21px; } .topo :global(.topo-link) { padding-inline: 9px; font-size: 13px; } }
+@media (max-width: 345px) { .topo a:first-child:global(.marca) { padding-inline: 8px; font-size: 17px; } .topo nav { gap: 5px; } .topo :global(.topo-link) { padding-inline: 7px; } }
+.mais { position: absolute; z-index: 9; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); height: 32px; padding: 2px 12px 0; background: var(--rosa); font-size: 14px; font-stretch: 95%; font-weight: 800; }
+.mais::before { content: ''; position: absolute; inset: -16px -40px; }
+.espera { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; background: url(/papeis/marmore/pacote.webp) center / cover; }
+.aviso { height: 52px; padding: 4px 18px 0; font-size: 22px; font-stretch: 92%; }
+.fim { position: absolute; inset: 0; padding: 84px 16px 24px; background: var(--amarelo); display: flex; flex-direction: column; }
+.fim h1 { font-size: min(33cqw, 20cqh); line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
+.fim h1 span { display: block; font-stretch: 64%; } .fim h1 span + span { font-stretch: 74%; }
+.fim p { margin: 20px 0 auto; max-width: 30em; font-size: max(19px, 1.4vw); font-stretch: 94%; line-height: 1.35; }
+.cta { width: 100%; height: 68px; padding-top: 4px; font-size: min(28px, 7.4vw); font-stretch: 90%; }
+.cta2 { width: 100%; height: 54px; margin-top: 8px; padding-top: 3px; font-size: 20px; font-stretch: 96%; }
+.voltar { margin-top: 14px; padding: 8px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+@container (min-width: 600px) { .mais { height: 44px; font-size: 18px; padding: 3px 18px 0; } }
+@container (min-aspect-ratio: 1/1) {
+  .fim { padding: 120px 6cqw 60px; } .cta, .cta2 { max-width: 480px; } .voltar { align-self: flex-start; }
+}
+@container (min-width: 1700px) { .mais { height: 56px; font-size: 23px; padding: 4px 24px 0; } }
+@media (min-aspect-ratio: 1/1) { .espera { background-image: url(/papeis/marmore/pacote-largo.webp); } }

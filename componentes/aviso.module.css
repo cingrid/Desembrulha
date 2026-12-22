@@ -1,0 +1,6 @@
+.tela { min-height: 100dvh; padding: 24px 16px; display: flex; flex-direction: column; background: var(--azul); color: var(--creme); container-type: inline-size; }
+.tela h1 { font-size: 25cqw; line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
+.tela h1 span { display: block; font-stretch: 50%; } .tela h1 span + span { font-stretch: 104%; }
+.tela p { margin: 20px 0 auto; max-width: 28em; font-size: max(20px, 1.5cqw); font-stretch: 94%; line-height: 1.35; }
+.tela a, .tela button { max-width: 480px; height: 64px; margin-top: 8px; padding-top: 4px; font-size: 25px; font-stretch: 90%; }
+@media (min-width: 761px), (min-width: 561px) and (min-aspect-ratio: 1/1) { .tela { padding: 60px 5cqw; } .tela h1 { font-size: 15cqw; } }

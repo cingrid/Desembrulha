@@ -1,0 +1,112 @@
+.palco { position: fixed; inset: 0; overflow: hidden; overflow: clip; container-type: size; background: var(--avesso) center / cover; color: var(--tinta); }
+.palco[data-papel='esquilos'] { background-image: url(/papeis/esquilos/pacote.webp); }
+.palco[data-papel='verde'] { background-image: url(/papeis/verde/pacote.webp); }
+.palco[data-papel='marmore'] { background-image: url(/papeis/marmore/pacote.webp); }
+.palco[data-papel='ornamental'] { background-image: url(/papeis/ornamental/pacote.webp); }
+.palco[data-papel='listrado'] { background-image: url(/papeis/listrado/pacote.webp); }
+.palco[data-papel='floral'] { background-image: url(/papeis/floral/pacote.webp); }
+.palco[data-passo='3'] { background: var(--avesso); }
+.palco :focus-visible { outline-color: #fff; outline-offset: 2px; }
+
+/* ---- 1: que livro ---- */
+.um { position: absolute; inset: 0; padding: var(--t) var(--d) 16px var(--e); display: flex; flex-direction: column; gap: 22px; }
+.folha { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 18px 18px; background: var(--avesso); color: var(--letra); rotate: -1deg; }
+.folha h1 { font-size: min(15.7cqw, 8cqh); font-stretch: 54%; line-height: .88; letter-spacing: -.01em; }
+.folha label { margin-top: 18px; font-size: 15px; font-stretch: 95%; font-weight: 700; }
+.folha input { flex: none; margin-top: 6px; width: 100%; height: 60px; padding: 5px 14px 0; background: #fff; color: var(--tinta); font-size: 28px; font-stretch: 70%; font-weight: 900; -webkit-appearance: none; appearance: none; }
+.folha input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.achados { list-style: none; margin: 10px 0 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; transition: opacity .15s; }
+.achados[aria-busy='true'] { opacity: .55; }
+.achados button { width: 100%; min-height: 62px; padding: 9px 14px 7px; text-align: left; background: var(--tinta); color: var(--creme); }
+.achados b { display: block; font-size: 24px; font-stretch: 68%; font-weight: 900; line-height: 1.05; }
+.achados span { display: block; margin-top: 3px; font-size: 14px; font-stretch: 92%; line-height: 1.2; }
+.achados .assim { background: var(--creme); color: var(--tinta); }
+.buscando { margin-top: 12px; font-size: 18px; font-weight: 800; }
+
+/* ---- 2: a resenha ---- */
+.dois { position: absolute; inset: 0; }
+.dois header { position: absolute; z-index: 2; left: var(--e); right: var(--d); top: var(--t); display: flex; justify-content: space-between; gap: 8px; }
+.livroEscolhido { height: 44px; padding: 2px 14px 0; min-width: 0; font-size: 15px; font-stretch: 86%; font-weight: 800; }
+.livroEscolhido i { font-style: normal; overflow: hidden; text-overflow: ellipsis; padding-top: 3px; line-height: 1.3; }
+.etiqueta { position: absolute; z-index: 2; left: 6.2cqw; top: 84px; width: 86.6cqw; padding: 16px 18px 12px; background: var(--avesso); color: var(--letra); rotate: 2deg; box-shadow: var(--sombra-rotulo); }
+.etiqueta label { font-size: 15px; font-stretch: 95%; font-weight: 700; }
+.etiqueta textarea:focus-visible { outline: none; } /* o cursor piscando já mostra onde se escreve */
+.etiqueta textarea { display: block; width: 100%; height: 24cqh; margin-top: 10px; resize: none; overflow: hidden; caret-color: currentColor; font-stretch: 56%; font-weight: 900; line-height: .92; --f: min(13.8cqw, 6.2cqh); font-size: var(--f); }
+.etiqueta textarea[data-tamanho='m'] { --f: min(11.5cqw, 5.2cqh); }
+.etiqueta textarea[data-tamanho='p'] { --f: min(9.5cqw, 4.3cqh); }
+.etiqueta p { margin-top: 8px; font-size: 14px; font-stretch: 95%; font-weight: 700; line-height: 1.25; }
+.apelido { width: 100%; margin-top: 8px; padding: 9px 0 5px; border-top: 3px solid currentColor; font-size: 17px; font-stretch: 88%; font-weight: 800; }
+.apelido::placeholder { color: inherit; opacity: .78; }
+.papeis { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; border: 0; min-width: 0; }
+.papeis legend { position: relative; z-index: 2; margin-left: 16px; height: 40px; padding: 3px 12px 0; font-size: 20px; font-stretch: 100%; }
+.rolos { display: flex; height: 27cqh; margin-top: 7cqh; filter: drop-shadow(0 -4px 12px rgb(20 8 4 / .45)); }
+.rolos button { position: relative; flex: 1 1 0; min-width: 0; height: calc(27cqh + 30px); transform: translateY(14px); transition: transform .2s cubic-bezier(.2,1.4,.4,1); }
+.rolos button[aria-pressed='true'] { transform: translateY(-26px); }
+.rolos img { position: absolute; left: 0; top: 0; width: 100%; }
+.deixar { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); height: 64px; padding-top: 5px; font-size: 30px; font-stretch: 104%; }
+.palco[data-papel='floral'] .deixar { background: var(--rosa); color: var(--tinta); }
+
+/* ---- 3: na pilha ---- */
+.tres { position: absolute; inset: 0; color: var(--letra); }
+.tres h1 { position: absolute; left: 16px; top: 14px; font-size: min(33.8cqw, 18cqh); letter-spacing: -.01em; white-space: nowrap; }
+.tres h1 span { display: block; font-stretch: 90%; line-height: .92; } .tres h1 span + span { font-stretch: 87%; line-height: .88; }
+.pacotinho { position: absolute; left: 50%; top: 33.4cqh; width: min(65.6cqw, 30cqh); translate: -50% 0; rotate: -4deg; animation: cai .7s cubic-bezier(.2,1.2,.4,1) both; }
+.pacotinho img { width: 100%; }
+.pacotinho span { position: absolute; left: 9%; right: 15%; top: 38%; padding: 12px 12px 9px; background: var(--creme); color: var(--tinta); font-size: min(6.4cqw, 2.9cqh); font-stretch: 56%; font-weight: 900; line-height: .95; overflow-wrap: anywhere; rotate: 5deg; box-shadow: 0 8px 16px rgb(20 8 4 / .35); }
+@keyframes cai { from { transform: translateY(-90cqh) rotate(-30deg); } }
+.acoes { position: absolute; left: 16px; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+.chamar { height: 68px; padding-top: 4px; font-size: 26px; font-stretch: 80%; }
+.pegar { height: 54px; padding-top: 3px; font-size: 20px; font-stretch: 96%; }
+
+/* ---- celular baixo ---- */
+@container (max-height: 620px) and (max-width: 560px) {
+  .etiqueta { top: 72px; padding: 12px 16px 8px; } .etiqueta textarea { height: 19cqh; margin-top: 6px; } .etiqueta p { margin-top: 4px; } .apelido { margin-top: 4px; }
+  .papeis legend { height: 34px; font-size: 17px; } .rolos { --r: min(30cqh, max(100px, calc(100cqh - 372px))); height: var(--r); margin-top: 32px; } .rolos button { height: calc(var(--r) + 30px); } .deixar { height: 58px; bottom: 14px; font-size: 27px; }
+}
+/* ---- tablet em pé ---- */
+@container (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .um { padding: 24px 5cqw 5cqh; gap: 26px; } .folha { flex: 0 1 auto; min-height: 70cqh; padding: 36px 34px 34px; } .folha h1 { font-size: min(12cqw, 9cqh); }
+  .folha label { margin-top: 28px; font-size: 21px; } .folha input { height: 84px; padding-inline: 20px; font-size: 40px; }
+  .achados { margin-top: 14px; gap: 8px; } .achados button { min-height: 92px; padding: 14px 20px 10px; } .achados b { font-size: 34px; } .achados span { font-size: 20px; }
+  .livroEscolhido { height: 56px; font-size: 21px; padding-inline: 18px; } .etiqueta { top: 110px; padding: 28px 32px 20px; } .etiqueta label, .etiqueta p { font-size: 21px; } .apelido { margin-top: 14px; padding: 15px 0 8px; font-size: 27px; }
+  .papeis legend { margin-left: 5cqw; height: 60px; padding-inline: 20px; font-size: 30px; } .deixar { left: 5cqw; right: 5cqw; bottom: 3cqh; height: 92px; font-size: 46px; }
+  .acoes { left: 5cqw; right: 5cqw; bottom: 4cqh; } .chamar { height: 92px; font-size: 42px; } .pegar { height: 76px; font-size: 30px; }
+}
+
+/* ---- computador ---- */
+@container (min-width: 561px) and (min-aspect-ratio: 1/1) {
+  .um { padding: 24px 6cqw 5cqh; gap: min(22px, 3cqh); } .folha { max-width: max(min(760px, 80cqw), 46cqw); padding: min(34px, 5cqh) 34px min(28px, 4cqh); }
+  .folha h1 { font-size: min(6.4cqw, 11.5cqh); }
+  .folha input { height: clamp(46px, 8cqh, 104px); font-size: clamp(22px, 3.8cqh, 50px); } .folha label { margin-top: min(18px, 2.4cqh); font-size: clamp(14px, 1.9cqh, 24px); }
+  .achados button { min-height: clamp(54px, 7.4cqh, 96px); } .achados b { font-size: clamp(21px, 2.9cqh, 40px); } .achados span { font-size: clamp(13px, 1.7cqh, 22px); }
+  .dois header { left: 6cqw; right: 6cqw; top: min(24px, 3cqh); } .livroEscolhido { font-size: clamp(14px, 2cqh, 22px); }
+  .etiqueta { left: 6cqw; top: 15cqh; width: 42cqw; padding: min(28px, 4cqh) 32px min(20px, 3cqh); }
+  .etiqueta label, .etiqueta p { font-size: clamp(13px, 2cqh, 22px); }
+  .etiqueta textarea { height: 34cqh; --f: min(6.4cqw, 10.6cqh); } .etiqueta textarea[data-tamanho='m'] { --f: min(5.2cqw, 8.8cqh); } .etiqueta textarea[data-tamanho='p'] { --f: min(4.1cqw, 6.8cqh); }
+  .apelido { font-size: clamp(15px, 2.5cqh, 27px); }
+  .papeis { left: 54cqw; right: 5cqw; }
+  .papeis legend { margin-left: 0; height: clamp(36px, 5.8cqh, 62px); font-size: clamp(18px, 2.9cqh, 32px); }
+  .rolos { height: min(52cqh, 27cqw); margin-top: 8cqh; } .rolos button { height: calc(min(52cqh, 27cqw) + 30px); }
+  .deixar { left: 6cqw; right: auto; bottom: 6cqh; width: 42cqw; height: clamp(46px, 9.3cqh, 104px); font-size: clamp(22px, 4.4cqh, 50px); }
+  .tres h1 { left: 6cqw; top: 10cqh; font-size: min(15cqw, 26cqh); }
+  .pacotinho { left: 74%; top: 14cqh; width: min(32cqw, 50cqh); } .pacotinho span { font-size: min(3cqw, 4.6cqh); padding: min(18px, 2.4cqh); }
+  .acoes { left: 6cqw; right: auto; width: 40cqw; bottom: 8cqh; } .chamar { height: clamp(46px, 9.3cqh, 104px); font-size: clamp(19px, 3.5cqh, 40px); } .pegar { height: clamp(40px, 7.5cqh, 84px); font-size: clamp(16px, 2.7cqh, 30px); }
+}
+@container (min-width: 561px) and (min-aspect-ratio: 1/1) and (max-height: 480px) { .um { flex-direction: row; gap: 14px; padding: 14px var(--d) 14px var(--e); } .folha { max-width: none; padding: 14px 20px; } .folha h1 { font-size: 11cqh; } }
+@container (min-width: 561px) and (min-aspect-ratio: 1/1) and (max-height: 560px) { .etiqueta { top: 16cqh; } .etiqueta textarea { height: 27cqh; } .etiqueta textarea[data-tamanho='p'] { --f: min(4cqw, 6cqh); } .etiqueta p, .apelido { margin-top: 4px; } .deixar { bottom: 3cqh; } }
+/* tela baixa, com o teclado do celular aberto */
+@container (max-height: 460px) and (max-width: 560px) {
+  .papeis, .dois .deixar, .folha h1 { display: none; }
+  .um { padding-top: 10px; gap: 10px; } .folha { padding: 12px 14px 10px; } .folha label { margin-top: 0; } .folha input { height: 50px; font-size: 25px; } .achados { margin-top: 8px; } .achados button { min-height: 56px; padding-block: 7px 5px; }
+  .etiqueta textarea { height: 34cqh; --f: min(12cqw, 11cqh); } .etiqueta textarea[data-tamanho='m'] { --f: min(10.5cqw, 9.6cqh); } .etiqueta textarea[data-tamanho='p'] { --f: min(8.6cqw, 7.8cqh); }
+}
+
+@media (min-width: 561px) and (min-aspect-ratio: 1/1) {
+  .palco[data-papel='esquilos'] { background-image: url(/papeis/esquilos/pacote-largo.webp); }
+  .palco[data-papel='verde'] { background-image: url(/papeis/verde/pacote-largo.webp); }
+  .palco[data-papel='marmore'] { background-image: url(/papeis/marmore/pacote-largo.webp); }
+  .palco[data-papel='ornamental'] { background-image: url(/papeis/ornamental/pacote-largo.webp); }
+  .palco[data-papel='listrado'] { background-image: url(/papeis/listrado/pacote-largo.webp); }
+  .palco[data-papel='floral'] { background-image: url(/papeis/floral/pacote-largo.webp); }
+  .palco[data-passo='3'] { background: var(--avesso); }
+}

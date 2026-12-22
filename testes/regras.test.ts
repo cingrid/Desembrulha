@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { arroba, capaPermitida, chaveLivro, conferir, contaTitulo } from '../lib/regras.ts';
+
+const base = { titulo: 'Dom Casmurro', autor: 'Machado de Assis', resenha: 'Um narrador que jura contar a verdade.', papel: 'esquilos' };
+const aviso = (extra: object) => { const r = conferir({ ...base, ...extra }); return r.ok ? null : r.aviso; };
+
+test('aceita um pacote normal e guarda apelido vazio como nulo', () => {
+  const r = conferir({ ...base, apelido: '  ' });
+  assert.ok(r.ok);
+  assert.equal(r.envio.apelido, null);
+});
+test('percebe o título com outra caixa, sem acento e no meio da frase', () => {
+  assert.ok(contaTitulo('Li ILIADA e chorei', 'Ilíada'));
+  assert.ok(contaTitulo('dom  casmurro, que livro', 'Dom Casmurro'));
+  assert.ok(contaTitulo('o grande sertao todo', 'Grande sertão: veredas'));
+});
+test('não confunde pedaço de palavra nem título muito curto', () => {
+  assert.ok(!contaTitulo('uma mulher emaranhada', 'Emma'));
+  assert.ok(!contaTitulo('ela vai embora', 'Ela'));
+});
+test('recusa o que não segue as regras', () => {
+  assert.match(aviso({ titulo: ' ' })!, /que livro/);
+  assert.match(aviso({ resenha: 'curta' })!, /uma frase/);
+  assert.match(aviso({ resenha: 'a'.repeat(111) })!, /110/);
+  assert.match(aviso({ resenha: 'Dom Casmurro é bom demais' })!, /título/);
+  assert.match(aviso({ resenha: 'compre em www.loja.com agora' })!, /link/);
+  assert.match(aviso({ papel: 'toString' })!, /papel/);
+  assert.match(aviso({ apelido: 'x'.repeat(25) })!, /apelido/);
+});
+test('aceita exatamente 110 letras', () => assert.equal(aviso({ resenha: 'a'.repeat(110) }), null));
+test('só aceita capa das buscas', () => {
+  assert.ok(capaPermitida('https://covers.openlibrary.org/b/id/123-L.jpg'));
+  assert.ok(capaPermitida('https://books.google.com/books/content?id=abc&img=1'));
+  assert.equal(capaPermitida('https://exemplo.com/x.jpg'), null);
+  assert.equal(capaPermitida('javascript:alert(1)'), null);
+  assert.equal(capaPermitida('https://covers.openlibrary.org.mal.com/b/id/1-L.jpg'), null);
+});
+test('mesmo livro tem a mesma chave', () => {
+  assert.equal(chaveLivro('Dom Casmurro (Edição de bolso)', 'Machado de Assis'), chaveLivro('dom casmurro', 'MACHADO DE ASSIS'));
+});
+test('arroba válida', () => {
+  assert.equal(arroba('@leituramanifesta'), 'leituramanifesta');
+  assert.equal(arroba('Ana Maria'), null);
+  assert.equal(arroba('<script>'), null);
+});

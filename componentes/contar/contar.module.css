@@ -1,0 +1,37 @@
+.tela { position: relative; min-height: 100dvh; overflow: clip; background: var(--amarelo); container-type: inline-size; }
+.borda { position: absolute; left: 0; top: 0; width: 100%; height: 104px; background: url(/home/borda-listrado.webp) left bottom / cover; }
+.voltar { position: absolute; z-index: 2; left: var(--e); top: var(--t); }
+.corpo { position: relative; min-height: 100dvh; padding: 112px 16px 16px; display: flex; flex-direction: column; }
+.corpo h1 { font-size: 28.2cqw; letter-spacing: -.01em; white-space: nowrap; }
+.corpo h1 span { display: block; font-stretch: 52%; line-height: .84; } .corpo h1 span + span { font-stretch: 79%; line-height: .86; }
+.card { position: relative; width: 97%; margin: 22px auto 24px; aspect-ratio: 1200 / 628; rotate: -2deg; box-shadow: 0 2px 3px rgb(60 40 0 / .35), 0 16px 28px rgb(90 60 0 / .4); }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lado { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.frases { display: flex; flex-direction: column; gap: 6px; margin-bottom: auto; }
+.frases button { min-height: 52px; padding: 10px 14px 7px; text-align: left; background: var(--creme); font-size: 19px; font-stretch: 78%; font-weight: 900; line-height: 1.1; }
+.frases button[aria-pressed='true'] { background: var(--tinta); color: var(--creme); }
+.acoes { position: sticky; z-index: 3; bottom: 0; display: flex; gap: 8px; margin: 4px -16px -16px; padding: 10px 16px var(--b); background: var(--amarelo); }
+.postar { flex: 1; height: 64px; padding-top: 4px; font-size: min(24px, 6.2cqw); font-stretch: 84%; }
+.copiar { width: 96px; height: 64px; padding-top: 3px; font-size: 17px; font-stretch: 84%; }
+.lado p:not([role]) { margin-top: 10px; font-size: 14px; font-stretch: 95%; font-weight: 700; line-height: 1.3; }
+@media (max-height: 720px) and (max-width: 560px) {
+  .corpo { padding-top: 98px; } .corpo h1 { font-size: 24cqw; } .card { width: 88%; margin: 16px auto 18px; }
+}
+@media (max-height: 620px) and (max-width: 560px) {
+  .borda { height: 88px; } .corpo { padding-top: 84px; } .corpo h1 { font-size: 21cqw; } .card { width: 80%; margin: 12px auto 14px; }
+}
+@media (min-width: 600px) {
+  .corpo h1 { font-size: 21cqw; } .card { width: 84%; } .frases button { min-height: 68px; font-size: 26px; padding-inline: 20px; }
+  .postar, .copiar { height: 76px; font-size: 30px; } .copiar { width: 170px; font-size: 23px; } .lado p:not([role]) { font-size: 17px; }
+}
+@media (min-width: 561px) and (min-aspect-ratio: 1/1) {
+  .tela { --faixa: min(13.9cqw, 19svh); }
+  .borda { height: var(--faixa); }
+  .corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; gap: min(28px, 3svh) 5cqw; padding: calc(var(--faixa) + min(28px, 3svh)) 5cqw 0; }
+  .corpo h1 { font-size: min(10.4cqw, 15.5svh); }
+  .card { grid-column: 2; grid-row: 1 / 3; width: 100%; margin: 0; align-self: start; }
+  .frases { margin-bottom: 0; } .frases button { min-height: clamp(44px, 7.4svh, 88px); padding: 8px clamp(12px, 1.4cqw, 26px) 5px; font-size: clamp(16px, min(2.9svh, 1.75cqw), 36px); }
+  .acoes { margin: 4px 0 0; padding: 8px 0 max(20px, 3svh); }
+  .postar, .copiar { height: clamp(48px, 9svh, 104px); font-size: clamp(18px, min(3.5svh, 2.2cqw), 42px); } .copiar { width: 30%; font-size: clamp(16px, min(2.8svh, 1.7cqw), 32px); }
+  .lado p:not([role]) { margin-top: 6px; font-size: clamp(14px, 1.9svh, 22px); }
+}

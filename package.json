@@ -1,0 +1,33 @@
+{
+  "name": "embrulho",
+  "version": "1.0.0",
+  "description": "Escolha seu próximo livro sem ver a capa",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "banco": "node --env-file-if-exists=.env.local banco/preparar.mjs",
+    "teste": "node --test testes/*.test.ts",
+    "tipos": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vercel/functions": "^4.0.7",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

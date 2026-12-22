@@ -1,0 +1,28 @@
+.tela { min-height: 100dvh; padding: var(--t) var(--d) 28px var(--e); overflow: hidden; container-type: inline-size; display: flex; flex-direction: column; }
+.tela header { display: flex; justify-content: space-between; }
+.conta { height: 44px; padding: 2px 14px 0; font-size: 15px; font-stretch: 90%; font-weight: 800; }
+.titulo, .vazio h1 { margin-top: 22px; letter-spacing: -.012em; white-space: nowrap; }
+.titulo span, .vazio h1 span { display: block; }
+.titulo { position: relative; z-index: 1; pointer-events: none; font-size: 23.4cqw; font-stretch: 52%; line-height: .86; }
+.tela ul { list-style: none; margin: 8px -20px 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.tela li { position: relative; margin: -4px -6px; rotate: var(--giro); }
+.tela li:nth-child(even) { translate: 0 -26px; }
+.tela li a { position: relative; display: block; aspect-ratio: 1; transition: scale .2s cubic-bezier(.2,1.6,.4,1); }
+@media (hover: hover) { .tela li a:hover { scale: 1.04; } }
+.pedaco { width: 100%; }
+.avesso { position: absolute; left: 7.6%; top: 40.7%; width: 84.7%; aspect-ratio: 200 / 127; padding: 0 12% 2%; display: flex; align-items: center; justify-content: center; text-align: center; background: center / 100% 100% no-repeat; color: var(--letra); rotate: calc(var(--giro) * -.8); }
+.avesso b { font-size: 6.9cqw; font-stretch: 62%; font-weight: 900; line-height: .92; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.avesso b[data-longo] { font-size: 5.1cqw; }
+.aviso { margin-top: 8px; font-size: 15px; font-stretch: 95%; line-height: 1.4; max-width: 34em; }
+.cta { margin-top: 18px; width: 100%; height: 68px; padding-top: 4px; font-size: min(28px, 7.4vw); font-stretch: 96%; }
+.vazio { flex: 1; display: flex; flex-direction: column; margin: 18px calc(var(--d) * -1) -28px calc(var(--e) * -1); padding: 6px 16px 28px; background: var(--rosa); color: var(--verde); }
+.vazio h1 { font-size: 27cqw; line-height: .88; } .vazio h1 span { font-stretch: 77%; } .vazio h1 span + span { font-size: .82em; font-stretch: 52%; }
+.vazio p { margin: 20px 0 auto; font-size: 19px; font-stretch: 94%; line-height: 1.35; max-width: 30em; }
+@media (min-width: 761px), (min-width: 561px) and (min-aspect-ratio: 1/1) {
+  .tela { padding: var(--t) var(--d) 60px var(--e); }
+  .titulo { margin: 40px 4cqw 0; font-size: 12cqw; } .titulo span { display: inline; }
+  .tela ul { margin: 24px 3cqw 0; grid-template-columns: repeat(auto-fill, minmax(max(260px, 21cqw), 1fr)); }
+  .avesso b { font-size: 30px; } .avesso b[data-longo] { font-size: 23px; }
+  .aviso { margin: 20px 4cqw 0; font-size: max(17px, 1.2cqw); } .cta { max-width: 420px; margin: 18px 4cqw 0; }
+  .vazio { padding: 40px 5cqw 60px; } .vazio h1 { font-size: 13cqw; } .vazio .cta { margin-inline: 0; } .vazio p { font-size: max(19px, 1.5cqw); }
+}

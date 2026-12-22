@@ -1,0 +1,11 @@
+.tela { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--tinta); }
+.topo { position: absolute; z-index: 9; left: var(--e); right: var(--d); top: var(--t); display: flex; justify-content: space-between; }
+.topo nav { display: flex; gap: 8px; }
+.convite { position: absolute; left: 0; right: 0; top: 0; padding: max(18px, env(safe-area-inset-top)) 16px 14px; background: var(--tinta); color: var(--creme); font-size: min(8.46cqw, 4.2cqh); font-stretch: 62%; font-weight: 900; line-height: 1; overflow-wrap: anywhere; text-wrap: balance; }
+.convite[data-longo] { font-size: min(7.6cqw, 3.8cqh); }
+.oQue { position: absolute; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); height: 56px; padding-top: 3px; font-size: 19px; font-stretch: 92%; font-weight: 800; }
+@container (min-width: 600px) and (max-aspect-ratio: 1/1) { .convite, .convite[data-longo] { padding: 26px 5.6cqw 20px; font-size: 6cqw; } .oQue { left: 5.6cqw; right: auto; bottom: 3cqh; height: 72px; padding: 4px 28px 0; font-size: 27px; } }
+@container (min-aspect-ratio: 1/1) {
+  .convite, .convite[data-longo] { padding: 22px 6cqw 16px; font-size: min(3.4cqw, 6cqh); }
+  .oQue { left: max(6cqw, var(--e)); right: auto; bottom: 5cqh; height: clamp(42px, 6.6cqh, 72px); padding: 3px clamp(14px, 2.7cqh, 30px) 0; font-size: clamp(15px, 2.5cqh, 28px); }
+}

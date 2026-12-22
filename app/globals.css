@@ -1,0 +1,51 @@
+:root {
+  --tinta: #15110f; --creme: #fff6e4; --amarelo: #ffc814; --azul: #2440d6; --rosa: #ff9ec0; --verde: #0c3b22; --cinza: #6b6058;
+  /* margens da tela, já contando o recorte da câmera do celular */
+  --e: max(16px, env(safe-area-inset-left)); --d: max(16px, env(safe-area-inset-right)); --t: max(16px, env(safe-area-inset-top)); --b: max(16px, env(safe-area-inset-bottom));
+  --sombra-rotulo: 0 2px 2px rgb(20 8 4 / .35), 0 14px 26px rgb(20 8 4 / .35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--tinta); font-family: var(--fonte), var(--fonte-ext), 'Arial Narrow', sans-serif; font-weight: 600; -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 900; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button, input, textarea { font: inherit; color: inherit; border: 0; border-radius: 0; margin: 0; padding: 0; background: none; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+input::placeholder, textarea::placeholder { color: var(--cinza); opacity: 1; }
+:focus-visible { outline: 4px solid var(--azul); outline-offset: 3px; }
+
+/* Rótulo retangular: a peça que se repete em todo o site. */
+.rotulo { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; background: var(--creme); color: var(--tinta); font-weight: 900; line-height: 1; }
+.preto { background: var(--tinta); color: var(--creme); }
+.amarelo { background: var(--amarelo); }
+.azul { background: var(--azul); color: var(--creme); }
+.marca { height: 44px; padding: 3px 14px 0; font-size: 26px; font-stretch: 110%; }
+.topo-link { height: 44px; padding: 2px 11px 0; font-size: 14px; font-stretch: 82%; font-weight: 800; }
+.quadrado { width: 44px; height: 44px; flex: none; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.celular { display: none; }
+/* "celular": tela estreita, em pé. Deitado, o celular usa o desenho largo. */
+@media (max-width: 560px), (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .computador { display: none !important; }
+  .celular { display: block; }
+}
+@media (max-width: 374px) {
+  .marca { padding-inline: 10px; font-size: 22px; }
+  .topo-link { padding-inline: 8px; font-size: 12.5px; }
+}
+@media (min-width: 1700px) and (min-height: 850px) {
+  .marca { height: 58px; padding: 4px 18px 0; font-size: 34px; }
+  .topo-link { height: 58px; padding: 3px 16px 0; font-size: 18.5px; }
+  .quadrado { width: 58px; height: 58px; }
+}
+@media (hover: hover) {
+  a.rotulo, button.rotulo { transition: translate .14s ease-out; }
+  a.rotulo:hover, button.rotulo:hover:not(:disabled) { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}

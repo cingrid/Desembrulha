@@ -1,0 +1,109 @@
+/* Medidas em cqw = porcentagem da largura da página (1440 no desenho do computador, 390 no do celular). */
+.home { container-type: inline-size; overflow: hidden; background: #fff; }
+.home h2 { white-space: nowrap; letter-spacing: -.01em; }
+.home h1 b, .home h2 b { display: block; font-weight: 900; }
+.faixa { padding-inline: 5cqw; }
+.borda { width: 100%; height: 13.9cqw; background: left bottom / cover; }
+
+.topo { position: absolute; z-index: 3; left: 0; right: 0; top: 0; padding: var(--t) var(--d) 16px var(--e); display: flex; justify-content: space-between; gap: 8px; }
+.topo nav { display: flex; gap: 8px; }
+
+/* ---- abertura ---- */
+/* A primeira tela nunca passa da altura do aparelho, para o botão ficar sempre à vista. A foto encolhe um pouco e corta o resto. */
+.abertura { --alto: min(56.944cqw, max(100svh, 310px)); --foto: min(58.5cqw, calc(var(--alto) * 1.12)); position: relative; height: var(--alto); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.abertura img { position: absolute; left: 0; top: calc((var(--alto) - var(--foto)) * .85); width: 100%; height: var(--foto); object-fit: fill; }
+.abertura h1 { position: relative; margin: 0 0 calc(var(--alto) * .058) 27.361cqw; font-size: min(16.389cqw, calc(var(--alto) * .2 + 5cqw)); line-height: .84; letter-spacing: -.01em; white-space: nowrap; }
+.abertura h1 b:nth-child(1) { font-stretch: 56%; } .abertura h1 b:nth-child(2) { font-stretch: 61%; }
+.chamada { position: relative; margin: 0 5cqw calc(var(--alto) * .056) 27.361cqw; display: flex; align-items: center; gap: 20px; }
+.chamada p { max-width: 32.6cqw; padding: .97cqw 1.25cqw .83cqw; background: var(--creme); font-size: max(14px, 1.389cqw); font-stretch: 92%; font-weight: 700; line-height: 1.25; }
+.rasgar { height: max(48px, 5.833cqw); padding: .35cqw 2.083cqw 0; font-size: max(20px, 2.778cqw); font-stretch: 112%; rotate: -2deg; }
+
+@media (max-width: 1000px) { .chamada { gap: 14px; margin-left: 5cqw; } .chamada p { flex: 1; max-width: none; line-height: 1.2; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .abertura h1 { font-size: min(16.389cqw, calc((var(--alto) - 184px) / 1.72)); } .chamada p { padding: 9px 12px 6px; font-size: 13px; }
+}
+
+/* ---- qual você rasga ---- */
+.qual { padding-block: 5cqw 7cqw; }
+.qual h2 { margin-bottom: 3.4cqw; font-size: 13.194cqw; font-stretch: 67%; line-height: .86; }
+.grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4cqw 3cqw; }
+.pacote { position: relative; display: block; rotate: var(--giro); transition: rotate .25s cubic-bezier(.2,1.6,.4,1), scale .25s cubic-bezier(.2,1.6,.4,1); }
+.pacote img { width: 100%; height: auto; }
+.pacote span { position: absolute; left: 9%; right: 16%; top: 41%; padding: 5% 6% 4%; background: var(--avesso); color: var(--letra); font-size: 3cqw; font-stretch: 56%; font-weight: 900; line-height: .95; overflow-wrap: break-word; rotate: calc(var(--giro) * -1.6); box-shadow: 0 2px 2px rgb(20 8 4 / .3), 0 8px 16px rgb(20 8 4 / .3); }
+.pacote span[data-longo] { font-size: 2.45cqw; }
+@media (hover: hover) { .pacote:hover { rotate: 0deg; scale: 1.035; } }
+.verPilha { margin-top: 4cqw; height: 64px; padding: 4px 26px 0; font-size: 26px; font-stretch: 104%; }
+
+/* ---- agora embrulhe um ---- */
+.embrulhe { background: var(--amarelo); }
+.embrulhe .faixa { padding-block: 24px 6cqw; }
+.embrulhe h2 { margin-bottom: 3cqw; font-size: 13.194cqw; font-stretch: 59%; line-height: .86; }
+.formulario { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5cqw; align-items: start; }
+.previa { position: relative; width: 100%; max-width: 430px; aspect-ratio: 620 / 880; margin: 0 auto; rotate: -2deg; }
+.previa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.previa > span { position: absolute; left: 9%; right: 15%; top: 38%; padding: 18px 18px 14px; background: var(--avesso); color: var(--letra); font-size: 42px; font-stretch: 56%; font-weight: 900; line-height: .95; overflow-wrap: anywhere; rotate: 3deg; box-shadow: 0 2px 2px rgb(20 8 4 / .3), 0 10px 20px rgb(20 8 4 / .3); }
+.previa > span[data-tamanho='m'] { font-size: 35px; } .previa > span[data-tamanho='p'] { font-size: 28px; }
+.previa small { display: block; margin-top: 10px; font-size: 14px; font-stretch: 95%; font-weight: 700; line-height: 1.2; }
+.campos { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.campos label, .campos legend { padding: 0; font-size: 18px; font-stretch: 95%; font-weight: 800; line-height: 1.2; }
+.campos small { display: block; margin-top: 8px; font-size: 15px; font-stretch: 95%; font-weight: 700; line-height: 1.3; }
+.campos input[role='combobox'], .campos textarea, .apelido { display: block; width: 100%; margin-top: 8px; padding: 14px 16px 11px; background: #fff; }
+.campos input[role='combobox'] { font-size: max(24px, 2.4cqw); font-stretch: 70%; font-weight: 900; line-height: 1.1; }
+.campos textarea { resize: none; font-size: max(28px, 3cqw); font-stretch: 58%; font-weight: 900; line-height: 1.02; }
+.campos .apelido { font-size: 22px; font-stretch: 85%; font-weight: 800; line-height: 1.1; }
+.campos fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.campoLivro { position: relative; scroll-margin-top: 16px; }
+.campoLivro ul { position: absolute; z-index: 5; left: 0; right: 0; margin: 4px 0 0; padding: 0; list-style: none; background: var(--tinta); color: var(--creme); box-shadow: 0 14px 30px rgb(60 40 0 / .45); }
+.campoLivro li { padding: 11px 16px 9px; cursor: pointer; }
+.campoLivro li + li { border-top: 2px solid rgb(255 246 228 / .22); }
+.campoLivro li[aria-selected='true'] { background: var(--azul); }
+@media (hover: hover) { .campoLivro li:hover { background: var(--azul); } }
+.campoLivro li b { display: block; font-size: 24px; font-stretch: 68%; font-weight: 900; line-height: 1.05; }
+.campoLivro li span { font-size: 14px; font-stretch: 92%; }
+.amostras { display: flex; gap: 8px; margin-top: 20px; padding: 10px; background: #fff; }
+.amostras button { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1; transition: translate .16s cubic-bezier(.2,1.5,.4,1); }
+.amostras button[aria-pressed='true'] { translate: 0 -12px; }
+.amostras img { position: absolute; left: 0; top: 0; width: 100%; height: 74%; object-fit: cover; }
+.deixar { width: 100%; min-height: 76px; padding: 5px 16px 0; font-size: max(28px, 2.6cqw); font-stretch: 108%; }
+.feito { font-size: max(56px, 6cqw); font-stretch: 90%; font-weight: 900; line-height: .9; }
+.chamar { width: 100%; min-height: 72px; padding: 4px 10px 0; font-size: 25px; font-stretch: 84%; }
+.outro { width: 100%; min-height: 56px; padding: 3px 10px 0; margin-top: -12px; font-size: 20px; font-stretch: 92%; }
+
+/* ---- conta sem contar ---- */
+.conte { background: var(--azul); color: var(--creme); }
+.conte .faixa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5cqw; align-items: center; padding-block: 6cqw 7cqw; }
+.conte h2 { font-size: 9.306cqw; font-stretch: 60%; line-height: .86; } .conte h2 span { display: block; } .conte h2 span + span { font-stretch: 91%; }
+.conte p { margin-top: 22px; max-width: 34em; font-size: max(17px, 1.75cqw); font-stretch: 95%; line-height: 1.4; }
+.cards { position: relative; aspect-ratio: 1.35; }
+.cards img { position: absolute; width: 86%; height: auto; box-shadow: 0 18px 40px rgb(6 12 70 / .5); }
+.cards img:first-child { left: 14%; top: 0; rotate: 4deg; } .cards img:last-child { left: 0; bottom: 2%; rotate: -4deg; }
+
+/* ---- rodapé ---- */
+.rodape { background: var(--verde); color: var(--rosa); }
+.rodape .faixa { padding-block: 28px; }
+.regras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 6cqw; }
+.regras > p { flex: 2 1 320px; font-size: max(28px, 3cqw); font-stretch: 60%; font-weight: 900; line-height: 1.02; }
+.regras > div { flex: 1 1 280px; font-size: 15px; font-stretch: 95%; line-height: 1.45; }
+.regras a { display: inline-block; margin-top: 6px; padding: 12px 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+.assinatura { margin-top: max(28px, 5cqw); font-size: 26.736cqw; font-stretch: 57%; font-weight: 900; line-height: .86; letter-spacing: -.01em; white-space: nowrap; }
+
+@media (max-width: 560px), (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .faixa { padding-inline: 16px; } .borda { height: 120px; }
+  .abertura { --alto: min(194.87cqw, max(100svh, 440px)); --foto: min(194.87cqw, calc(var(--alto) * 1.06)); --u: min(1cqw, calc((var(--alto) - 288px) / 80.4)); justify-content: flex-start; }
+  .abertura img { top: calc((var(--alto) - var(--foto)) * .3); }
+  .abertura h1 { margin: min(36cqw, max(78px, calc(var(--alto) * .185))) 0 0 21cqw; }
+  .abertura h1 b:nth-child(1) { font-size: calc(32.8 * var(--u)); font-stretch: 50%; line-height: .86; } .abertura h1 b:nth-child(2) { font-size: calc(24.1 * var(--u)); font-stretch: 54%; line-height: .94; } .abertura h1 b:nth-child(3) { font-size: calc(32.8 * var(--u)); font-stretch: 53%; line-height: .9; }
+  .chamada { margin: auto 16px 20px; flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+  .chamada p { max-width: none; padding: 12px 14px 10px; font-size: min(17px, 4.6cqw); font-stretch: 90%; }
+  .rasgar { height: 68px; padding: 5px 0 0; font-size: min(31px, 8cqw); font-stretch: 94%; rotate: none; }
+  .qual { padding-block: 44px 64px; } .qual h2 { margin-bottom: 24px; line-height: .88; }
+  .qual h2 b:nth-child(1) { font-size: 24.6cqw; font-stretch: 66%; } .qual h2 b:nth-child(2) { font-size: 30.7cqw; font-stretch: 68%; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .pacote span { font-size: 5.1cqw; } .pacote span[data-longo] { font-size: 4.1cqw; }
+  .verPilha { margin-top: 36px; width: 100%; padding-inline: 6px; font-size: min(26px, 6.5cqw); }
+  .embrulhe .faixa { padding-block: 24px 64px; } .embrulhe h2 { margin-bottom: 24px; }
+  .embrulhe h2 b:nth-child(1) { font-size: 28.2cqw; font-stretch: 90%; line-height: 1.02; } .embrulhe h2 b:nth-child(2) { font-size: 21cqw; font-stretch: 54%; line-height: .95; letter-spacing: 0; }
+  .formulario, .conte .faixa { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .conte .faixa { padding-block: 56px 64px; } .conte h2 { font-size: 28.2cqw; font-stretch: 52%; } .conte h2 span + span { font-stretch: 79%; line-height: .9; }
+  .assinatura { font-size: 30.7cqw; font-stretch: 52%; }
+}
