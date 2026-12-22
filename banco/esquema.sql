@@ -36,3 +36,10 @@ create table if not exists envios (
   criado_em  timestamptz not null default now()
 );
 create index if not exists envios_quem on envios (quem, acao, criado_em);
+
+-- Só o próprio site, que é o dono das tabelas, lê e grava. Sem isto, a "Data API" da Neon poderia
+-- entregar as tabelas a qualquer pessoa que criasse uma conta nela.
+alter table livros    enable row level security;
+alter table pacotes   enable row level security;
+alter table denuncias enable row level security;
+alter table envios    enable row level security;

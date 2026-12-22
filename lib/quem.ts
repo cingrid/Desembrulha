@@ -14,11 +14,10 @@ export function quem(req: Request): string {
 /** Anota mais um envio e diz se a pessoa ainda está dentro do limite por hora. */
 export async function dentroDoLimite(pessoa: string, acao: string, porHora: number): Promise<boolean> {
   await banco().query(`delete from envios where criado_em < now() - interval '1 day'`);
-  const { rows } = await banco().query<{ n: number }>(
-    `select count(*)::int as n from envios where quem = $1 and acao = $2 and criado_em > now() - interval '1 hour'`,
-    [pessoa, acao],
+  const { rowCount } = await banco().query(
+    `insert into envios (quem, acao) select $1, $2
+     where (select count(*) from envios where quem = $1 and acao = $2 and criado_em > now() - interval '1 hour') < $3`,
+    [pessoa, acao, porHora],
   );
-  if (rows[0].n >= porHora) return false;
-  await banco().query('insert into envios (quem, acao) values ($1, $2)', [pessoa, acao]);
-  return true;
+  return rowCount === 1;
 }

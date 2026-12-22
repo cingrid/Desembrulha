@@ -54,3 +54,10 @@ test('arruma os livros achados: junta repetido, ordena e tira o que não tem a v
   assert.equal(arrumarAchados('machado de assis', [l('Dom Casmurro', 'Machado de Assis'), l('Quincas Borba', 'Machado de Assis')]).length, 2);
   assert.equal(arrumarAchados('midnight', [l('A Biblioteca da Meia Noite', 'Matt Haig', 'b')]).length, 1, 'sem nenhum bom, mostra o que veio');
 });
+test('recusa link e telefone em qualquer campo, sem confundir com título de verdade', () => {
+  assert.match(aviso({ titulo: 'Ganhe dinheiro em golpe.com' })!, /link/);
+  assert.match(aviso({ autor: 'https://golpe.com' })!, /link/);
+  assert.match(aviso({ resenha: 'Chama no zap (11) 99999-9999 agora' })!, /telefone/);
+  for (const titulo of ['1984', '2001: uma odisseia no espaço', 'Brasil 1889-1930', 'Dr. Jekyll e Mr. Hyde', 'O ano de 1808', 'S.', 'R.U.R.']) assert.equal(aviso({ titulo }), null, titulo);
+  assert.equal(aviso({ autor: 'J. R. R. Tolkien' }), null);
+});

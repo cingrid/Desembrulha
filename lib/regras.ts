@@ -61,6 +61,9 @@ export function contaTitulo(resenha: string, titulo: string): boolean {
 
 const TEM_LINK = /https?:|www\.|\b[a-z0-9-]+\.(com|br|net|org|io|me|ly|app|site|shop|store|link)\b/i;
 
+/** Telefone: dez números ou mais, mesmo com espaço, ponto, traço ou parêntese no meio. "1930-1945" não conta. */
+const TEM_TELEFONE = /(?:\d[\s().+-]*){10,}/;
+
 export type Envio = { titulo: string; autor: string; capa: string | null; resenha: string; papel: Papel; apelido: string | null };
 export type Conferido = { ok: true; envio: Envio } | { ok: false; aviso: string };
 
@@ -78,7 +81,8 @@ export function conferir(corpo: Record<string, unknown>): Conferido {
   if (resenha.length < MIN_RESENHA) return nao('Escreva pelo menos uma frase.');
   if (resenha.length > MAX_RESENHA) return nao(`A resenha tem que caber em ${MAX_RESENHA} letras.`);
   if (contaTitulo(resenha, titulo)) return nao('Opa, você disse o título. Troque por outra pista.');
-  if (TEM_LINK.test(resenha) || TEM_LINK.test(apelido)) return nao('Não dá para colocar link aqui.');
+  if ([titulo, autor, resenha, apelido].some((v) => TEM_LINK.test(v))) return nao('Não dá para colocar link aqui.');
+  if ([titulo, autor, resenha, apelido].some((v) => TEM_TELEFONE.test(v))) return nao('Não dá para colocar telefone aqui.');
   if (apelido.length > MAX_APELIDO) return nao(`O apelido tem que caber em ${MAX_APELIDO} letras.`);
   if (apelido && contaTitulo(apelido, titulo)) return nao('O apelido está contando o título.');
   if (!ehPapel(corpo.papel)) return nao('Escolha um papel.');

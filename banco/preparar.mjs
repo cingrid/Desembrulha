@@ -39,6 +39,12 @@ try {
   }
   const { rows } = await banco.query('select count(*)::int as n from pacotes');
   console.log(`Banco pronto. Pacotes na pilha: ${rows[0].n}.`);
+
+  // Confere a proteção das tabelas (o "row level security" do esquema.sql). Sem ela, o deploy para aqui.
+  const tabelas = (await banco.query(`select relname as nome, relrowsecurity as ok from pg_class where relkind = 'r' and relnamespace = 'public'::regnamespace and relname in ('livros', 'pacotes', 'denuncias', 'envios')`)).rows;
+  const { quem } = (await banco.query(`select string_agg(distinct grantee, ', ') as quem from information_schema.role_table_grants where table_schema = 'public' and table_name = 'pacotes' and grantee in ('authenticated', 'anonymous', 'PUBLIC')`)).rows[0];
+  console.log(`Tabelas protegidas: ${tabelas.filter((t) => t.ok).length} de 4. Contas da Data API com permissão: ${quem ?? 'nenhuma'}.`);
+  if (tabelas.length !== 4 || !tabelas.every((t) => t.ok)) throw new Error('Há tabela sem proteção no banco.');
 } finally {
   await banco.end();
 }
