@@ -96,7 +96,7 @@ export function Pilha() {
     <main className={s.pilha}>
       {!pacotes && (
         <div className={s.espera}>
-          <p className={`rotulo ${s.aviso}`} role="status">{erro ? 'A pilha não carregou' : 'Trazendo os pacotes'}</p>
+          <p className={`rotulo ${s.aviso}`} role="status">{erro ? 'Os pacotes não carregaram' : 'Trazendo os pacotes'}</p>
           {erro && <button type="button" className={`rotulo preto ${s.aviso}`} onClick={() => buscar([])}>Tentar de novo</button>}
         </div>
       )}
@@ -114,12 +114,12 @@ export function Pilha() {
       {!presa && (
         <header className={s.topo}>
           <Marca />
-          <nav><Link href="/mural" className="rotulo topo-link">Ver todos</Link><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/embrulhar" className="rotulo topo-link">Embrulhar<span className="computador">&nbsp;um livro</span></Link></nav>
+          <nav><Link href="/mural" className="rotulo topo-link">Ver todos</Link><Link href="/papeis" className="rotulo topo-link computador">Meus livros</Link><Link href="/embrulhar" className="rotulo topo-link">Indicar<span className="computador">&nbsp;um livro</span></Link></nav>
         </header>
       )}
       {pacotes && !presa && atual < fim && (
         <button type="button" className={`rotulo ${s.mais}`} onClick={outro}>
-          {faltam > 0 ? <><span className="celular">Suba para ver {quantosMais}</span><span className="computador">Ver {quantosMais}</span></> : 'Este é o último'}
+          {faltam > 0 ? <><span className="celular">Arraste para ver {quantosMais}</span><span className="computador">Ver {quantosMais}</span></> : 'Este é o último'}
         </button>
       )}
     </main>
@@ -129,10 +129,10 @@ export function Pilha() {
 function Fim({ vazia, aoVoltar }: { vazia: boolean; aoVoltar: () => void }) {
   return (
     <section className={s.fim}>
-      <h1><span>Acabou</span><span>a pilha</span></h1>
-      <p>Você viu todos os pacotes. A pilha cresce quando alguém embrulha um livro.</p>
-      <Link href="/embrulhar" className={`rotulo preto ${s.cta}`}>Embrulhar um livro</Link>
-      <Link href="/papeis" className={`rotulo ${s.cta2}`}>Ver meus papéis</Link>
+      <h1><span>Você viu</span><span>todos</span></h1>
+      <p>Aparecem mais pacotes quando alguém indica um livro.</p>
+      <Link href="/embrulhar" className={`rotulo preto ${s.cta}`}>Indicar um livro</Link>
+      <Link href="/papeis" className={`rotulo ${s.cta2}`}>Ver meus livros</Link>
       {!vazia && <button type="button" className={s.voltar} onClick={aoVoltar}>Voltar para o último pacote</button>}
     </section>
   );

@@ -37,7 +37,7 @@ export function FormularioHome() {
 
       <div className={s.campos}>
         <div className={s.campoLivro}>
-          <label htmlFor={`${id}livro`}>Que livro é?</label>
+          <label htmlFor={`${id}livro`}>Qual livro você indica?</label>
           <input
             id={`${id}livro`} type="text" role="combobox" aria-expanded={lista.length > 0} aria-controls={`${id}lista`} aria-autocomplete="list"
             aria-activedescendant={marcado >= 0 ? `${id}op${marcado}` : undefined}
@@ -58,7 +58,7 @@ export function FormularioHome() {
         <div>
           <label htmlFor={`${id}resenha`}>Sua resenha, sem dizer o título</label>
           <textarea id={`${id}resenha`} rows={3} maxLength={MAX_RESENHA} value={envio.resenha} placeholder="Convença alguém em uma frase" disabled={!!envio.pronto} aria-describedby={`${id}nota`} onChange={(e) => envio.setResenha(e.target.value)} />
-          <small id={`${id}nota`} role="status">{envio.pronto ? 'Seu pacote está na pilha.' : envio.nota}</small>
+          <small id={`${id}nota`} role="status">{envio.pronto ? 'Seu pacote já está no site.' : envio.nota}</small>
         </div>
 
         <fieldset>
@@ -74,19 +74,19 @@ export function FormularioHome() {
         </fieldset>
 
         <div>
-          <label htmlFor={`${id}apelido`}>Seu apelido, se quiser</label>
+          <label htmlFor={`${id}apelido`}>Seu apelido (opcional)</label>
           <input id={`${id}apelido`} className={s.apelido} type="text" maxLength={MAX_APELIDO} value={envio.apelido} placeholder="@seuperfil" autoComplete="off" disabled={!!envio.pronto} onChange={(e) => envio.setApelido(e.target.value)} />
         </div>
         <input {...campoIsca} ref={envio.sobrenome} />
 
         {envio.pronto ? (
           <>
-            <p className={s.feito}>Tá na pilha!</p>
-            <Link href={`/p/${envio.pronto.id}/contar`} className={`rotulo azul ${s.chamar}`}>Chamar alguém pra rasgar</Link>
-            <button type="submit" className={`rotulo ${s.outro}`}>Embrulhar outro</button>
+            <p className={s.feito}>Livro embrulhado!</p>
+            <Link href={`/p/${envio.pronto.id}/contar`} className={`rotulo azul ${s.chamar}`}>Postar no Twitter</Link>
+            <button type="submit" className={`rotulo ${s.outro}`}>Indicar outro livro</button>
           </>
         ) : (
-          <button type="submit" className={`rotulo preto ${s.deixar}`} disabled={envio.enviando}>{envio.enviando ? 'Embrulhando' : 'Deixar na pilha'}</button>
+          <button type="submit" className={`rotulo preto ${s.deixar}`} disabled={envio.enviando}>{envio.enviando ? 'Embrulhando' : 'Embrulhar o livro'}</button>
         )}
       </div>
     </form>

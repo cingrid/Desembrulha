@@ -2,16 +2,16 @@
 .borda { position: absolute; left: 0; top: 0; width: 100%; height: 104px; background: url(/home/borda-listrado.webp) left bottom / cover; }
 .voltar { position: absolute; z-index: 2; left: var(--e); top: var(--t); }
 .corpo { position: relative; min-height: 100dvh; padding: 112px 16px 16px; display: flex; flex-direction: column; }
-.corpo h1 { font-size: 28.2cqw; letter-spacing: -.01em; white-space: nowrap; }
-.corpo h1 span { display: block; font-stretch: 52%; line-height: .84; } .corpo h1 span + span { font-stretch: 79%; line-height: .86; }
+.corpo h1 { font-size: 26cqw; letter-spacing: -.01em; white-space: nowrap; }
+.corpo h1 span { display: block; font-stretch: 56%; line-height: .88; } .corpo h1 span + span { font-size: .92em; font-stretch: 57%; line-height: .96; }
 .card { position: relative; width: 97%; margin: 22px auto 24px; aspect-ratio: 1200 / 628; rotate: -2deg; box-shadow: 0 2px 3px rgb(60 40 0 / .35), 0 16px 28px rgb(90 60 0 / .4); }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lado { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .frases { display: flex; flex-direction: column; gap: 6px; margin-bottom: auto; }
-.frases button { min-height: 52px; padding: 10px 14px 7px; text-align: left; background: var(--creme); font-size: 19px; font-stretch: 78%; font-weight: 900; line-height: 1.1; }
+.frases button { min-height: 52px; padding: 10px 14px 7px; text-align: left; background: var(--creme); font-size: 19px; font-stretch: 78%; font-weight: 900; line-height: 1.1; text-wrap: balance; }
 .frases button[aria-pressed='true'] { background: var(--tinta); color: var(--creme); }
 .acoes { position: sticky; z-index: 3; bottom: 0; display: flex; gap: 8px; margin: 4px -16px -16px; padding: 10px 16px var(--b); background: var(--amarelo); }
-.postar { flex: 1; height: 64px; padding-top: 4px; font-size: min(24px, 6.2cqw); font-stretch: 84%; }
+.postar { flex: 1; height: 64px; padding-top: 4px; font-size: min(24px, 5.8cqw); font-stretch: 84%; }
 .copiar { width: 96px; height: 64px; padding-top: 3px; font-size: 17px; font-stretch: 84%; }
 .lado p:not([role]) { margin-top: 10px; font-size: 14px; font-stretch: 95%; font-weight: 700; line-height: 1.3; }
 @media (max-height: 720px) and (max-width: 560px) {

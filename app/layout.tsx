@@ -7,7 +7,7 @@ const fonte = localFont({ src: './fontes/anybody-latin-standard-normal.woff2', w
 const fonteExt = localFont({ src: './fontes/anybody-latin-ext-standard-normal.woff2', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '50% 150%' }], variable: '--fonte-ext', display: 'swap', preload: false });
 
 const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
-const descricao = 'Alguém leu, gostou e embrulhou. Escolha pela resenha e rasgue para descobrir o título.';
+const descricao = 'Cada pacote é um livro que alguém indicou. Leia a resenha e rasgue para descobrir qual é.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

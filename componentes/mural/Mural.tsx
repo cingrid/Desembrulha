@@ -58,12 +58,12 @@ export function Mural() {
     <div className={s.mural}>
       <header className={s.topo}>
         <Marca />
-        <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/embrulhar" className="rotulo topo-link">Embrulhar um livro</Link></nav>
+        <nav><Link href="/papeis" className="rotulo topo-link computador">Meus livros</Link><Link href="/embrulhar" className="rotulo topo-link">Indicar um livro</Link></nav>
       </header>
       <main>
         <div className={s.titulo}>
-          <h1><span>Nenhum</span> <span>título</span></h1>
-          <p className={`rotulo amarelo ${s.conta}`} role="status">{parede ? `${numero(parede.total)} ${parede.total === 1 ? 'pacote fechado' : 'pacotes fechados'}` : 'Contando os pacotes'}</p>
+          <h1><span>Livros</span> <span>secretos</span></h1>
+          <p className={`rotulo amarelo ${s.conta}`} role="status">{parede ? `${numero(parede.total)} ${parede.total === 1 ? 'livro para descobrir' : 'livros para descobrir'}` : 'Contando os livros'}</p>
         </div>
         <ul className={s.parede}>
           {parede?.pacotes.map((p, i) => (
@@ -81,7 +81,7 @@ export function Mural() {
           {erro ? <button type="button" className="rotulo" onClick={buscar}>Não carregou. Tentar de novo</button> : parede?.depois === null ? <p>Estes são todos os pacotes.</p> : <p>Trazendo mais pacotes</p>}
         </div>
       </main>
-      <Link href="/pilha" className={`rotulo amarelo ${s.qualquer}`}>Me dá qualquer um</Link>
+      <Link href="/pilha" className={`rotulo amarelo ${s.qualquer}`}>Sortear um pacote</Link>
     </div>
   );
 }

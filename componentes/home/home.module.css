@@ -25,7 +25,7 @@
 
 /* ---- qual você rasga ---- */
 .qual { padding-block: 5cqw 7cqw; }
-.qual h2 { margin-bottom: 3.4cqw; font-size: 13.194cqw; font-stretch: 67%; line-height: .86; }
+.qual h2 { margin-bottom: 3.4cqw; font-size: 13.194cqw; font-stretch: 61%; line-height: .86; }
 .grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4cqw 3cqw; }
 .pacote { position: relative; display: block; rotate: var(--giro); transition: rotate .25s cubic-bezier(.2,1.6,.4,1), scale .25s cubic-bezier(.2,1.6,.4,1); }
 .pacote img { width: 100%; height: auto; }
@@ -64,7 +64,7 @@
 .amostras button { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 1; transition: translate .16s cubic-bezier(.2,1.5,.4,1); }
 .amostras button[aria-pressed='true'] { translate: 0 -12px; }
 .amostras img { position: absolute; left: 0; top: 0; width: 100%; height: 74%; object-fit: cover; }
-.deixar { width: 100%; min-height: 76px; padding: 5px 16px 0; font-size: max(28px, 2.6cqw); font-stretch: 108%; }
+.deixar { width: 100%; min-height: 76px; padding: 5px 8px 0; font-size: max(min(28px, 7.4cqw), 2.6cqw); font-stretch: 108%; }
 .feito { font-size: max(56px, 6cqw); font-stretch: 90%; font-weight: 900; line-height: .9; }
 .chamar { width: 100%; min-height: 72px; padding: 4px 10px 0; font-size: 25px; font-stretch: 84%; }
 .outro { width: 100%; min-height: 56px; padding: 3px 10px 0; margin-top: -12px; font-size: 20px; font-stretch: 92%; }
@@ -72,7 +72,7 @@
 /* ---- conta sem contar ---- */
 .conte { background: var(--azul); color: var(--creme); }
 .conte .faixa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5cqw; align-items: center; padding-block: 6cqw 7cqw; }
-.conte h2 { font-size: 9.306cqw; font-stretch: 60%; line-height: .86; } .conte h2 span { display: block; } .conte h2 span + span { font-stretch: 91%; }
+.conte h2 { font-size: 9.306cqw; font-stretch: 60%; line-height: .86; } .conte h2 span { display: block; } .conte h2 span + span { font-size: .92em; font-stretch: 59%; line-height: .96; }
 .conte p { margin-top: 22px; max-width: 34em; font-size: max(17px, 1.75cqw); font-stretch: 95%; line-height: 1.4; }
 .cards { position: relative; aspect-ratio: 1.35; }
 .cards img { position: absolute; width: 86%; height: auto; box-shadow: 0 18px 40px rgb(6 12 70 / .5); }
@@ -97,13 +97,13 @@
   .chamada p { max-width: none; padding: 12px 14px 10px; font-size: min(17px, 4.6cqw); font-stretch: 90%; }
   .rasgar { height: 68px; padding: 5px 0 0; font-size: min(31px, 8cqw); font-stretch: 94%; rotate: none; }
   .qual { padding-block: 44px 64px; } .qual h2 { margin-bottom: 24px; line-height: .88; }
-  .qual h2 b:nth-child(1) { font-size: 24.6cqw; font-stretch: 66%; } .qual h2 b:nth-child(2) { font-size: 30.7cqw; font-stretch: 68%; }
+  .qual h2 b:nth-child(1) { font-size: 27cqw; font-stretch: 73%; } .qual h2 b:nth-child(2) { font-size: 24.6cqw; font-stretch: 60%; }
   .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .pacote span { font-size: 5.1cqw; } .pacote span[data-longo] { font-size: 4.1cqw; }
   .verPilha { margin-top: 36px; width: 100%; padding-inline: 6px; font-size: min(26px, 6.5cqw); }
   .embrulhe .faixa { padding-block: 24px 64px; } .embrulhe h2 { margin-bottom: 24px; }
-  .embrulhe h2 b:nth-child(1) { font-size: 28.2cqw; font-stretch: 90%; line-height: 1.02; } .embrulhe h2 b:nth-child(2) { font-size: 21cqw; font-stretch: 54%; line-height: .95; letter-spacing: 0; }
+  .embrulhe h2 b:nth-child(1) { font-size: 28.2cqw; font-stretch: 75%; line-height: .98; } .embrulhe h2 b:nth-child(2) { font-size: 26cqw; font-stretch: 71%; line-height: .9; }
   .formulario, .conte .faixa { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .conte .faixa { padding-block: 56px 64px; } .conte h2 { font-size: 28.2cqw; font-stretch: 52%; } .conte h2 span + span { font-stretch: 79%; line-height: .9; }
+  .conte .faixa { padding-block: 56px 64px; } .conte h2 { font-size: 26cqw; font-stretch: 56%; } .conte h2 span + span { font-size: .92em; font-stretch: 57%; line-height: .98; }
   .assinatura { font-size: 31cqw; } .assinatura span { display: block; } .assinatura span:first-child { font-stretch: 52%; } .assinatura span:last-child { font-stretch: 61%; }
 }

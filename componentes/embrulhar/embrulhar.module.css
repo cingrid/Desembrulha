@@ -11,7 +11,7 @@
 /* ---- 1: que livro ---- */
 .um { position: absolute; inset: 0; padding: var(--t) var(--d) 16px var(--e); display: flex; flex-direction: column; gap: 22px; }
 .folha { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px 18px 18px; background: var(--avesso); color: var(--letra); rotate: -1deg; }
-.folha h1 { font-size: min(15.7cqw, 8cqh); font-stretch: 54%; line-height: .88; letter-spacing: -.01em; }
+.folha h1 { text-wrap: balance; font-size: min(18.4cqw, 9.4cqh); font-stretch: 54%; line-height: .88; letter-spacing: -.01em; }
 .folha label { margin-top: 18px; font-size: 15px; font-stretch: 95%; font-weight: 700; }
 .folha input { flex: none; margin-top: 6px; width: 100%; height: 60px; padding: 5px 14px 0; background: #fff; color: var(--tinta); font-size: 28px; font-stretch: 70%; font-weight: 900; -webkit-appearance: none; appearance: none; }
 .folha input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -43,13 +43,13 @@
 .rolos button { position: relative; flex: 1 1 0; min-width: 0; height: calc(27cqh + 30px); transform: translateY(14px); transition: transform .2s cubic-bezier(.2,1.4,.4,1); }
 .rolos button[aria-pressed='true'] { transform: translateY(-26px); }
 .rolos img { position: absolute; left: 0; top: 0; width: 100%; }
-.deixar { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); height: 64px; padding-top: 5px; font-size: 30px; font-stretch: 104%; }
+.deixar { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); height: 64px; padding-top: 5px; font-size: min(30px, 8.2cqw); font-stretch: 98%; }
 .palco[data-papel='floral'] .deixar { background: var(--rosa); color: var(--tinta); }
 
 /* ---- 3: na pilha ---- */
 .tres { position: absolute; inset: 0; color: var(--letra); }
-.tres h1 { position: absolute; left: 16px; top: 14px; font-size: min(33.8cqw, 18cqh); letter-spacing: -.01em; white-space: nowrap; }
-.tres h1 span { display: block; font-stretch: 90%; line-height: .92; } .tres h1 span + span { font-stretch: 87%; line-height: .88; }
+.tres h1 { position: absolute; left: 16px; top: max(18px, env(safe-area-inset-top)); font-size: min(33.8cqw, 18cqh); letter-spacing: -.01em; white-space: nowrap; }
+.tres h1 span { display: block; font-stretch: 88%; line-height: .92; } .tres h1 span + span { font-size: .6em; font-stretch: 59%; line-height: 1; }
 .pacotinho { position: absolute; left: 50%; top: 33.4cqh; width: min(65.6cqw, 30cqh); translate: -50% 0; rotate: -4deg; animation: cai .7s cubic-bezier(.2,1.2,.4,1) both; }
 .pacotinho img { width: 100%; }
 .pacotinho span { position: absolute; left: 9%; right: 15%; top: 38%; padding: 12px 12px 9px; background: var(--creme); color: var(--tinta); font-size: min(6.4cqw, 2.9cqh); font-stretch: 56%; font-weight: 900; line-height: .95; overflow-wrap: anywhere; rotate: 5deg; box-shadow: 0 8px 16px rgb(20 8 4 / .35); }

@@ -10,7 +10,7 @@ import s from '@/componentes/home/home.module.css';
 export const revalidate = 60;
 
 const GIRO: Record<Papel, number> = { esquilos: -2.5, verde: 1.8, marmore: -1.2, ornamental: 2.4, listrado: -2, floral: 1.4 };
-const CHAMADA = 'Alguém leu, gostou e embrulhou. Escolha pela resenha e rasgue para descobrir o título.';
+const CHAMADA = 'Cada pacote é um livro que alguém indicou. Leia a resenha e rasgue para descobrir qual é.';
 
 export default async function Home() {
   const pacotes: PacoteFechado[] = await vitrine().catch((e) => { console.error('A vitrine não carregou:', e.message); return []; });
@@ -18,7 +18,7 @@ export default async function Home() {
     <div className={s.home}>
       <header className={s.topo}>
         <Marca link={false} />
-        <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><a href="#embrulhar" className="rotulo topo-link">Embrulhar um livro</a></nav>
+        <nav><Link href="/papeis" className="rotulo topo-link computador">Meus livros</Link><a href="#embrulhar" className="rotulo topo-link">Indicar um livro</a></nav>
       </header>
 
       <main>
@@ -39,7 +39,7 @@ export default async function Home() {
         </section>
 
         <section className={`${s.faixa} ${s.qual}`}>
-          <h2 aria-label="Qual você rasga?"><span className="computador" aria-hidden="true">Qual você rasga?</span><span className="celular" aria-hidden="true"><b>Qual você</b><b>rasga?</b></span></h2>
+          <h2 aria-label="Escolha um pacote"><span className="computador" aria-hidden="true">Escolha um pacote</span><span className="celular" aria-hidden="true"><b>Escolha</b><b>um pacote</b></span></h2>
           <div className={s.grade}>
             {pacotes.map((p) => (
               <Link key={p.id} href={`/p/${p.id}`} className={s.pacote} style={{ '--giro': `${GIRO[p.papel]}deg`, '--avesso': PAPEIS[p.papel].avesso, '--letra': PAPEIS[p.papel].tinta } as React.CSSProperties}>
@@ -55,7 +55,7 @@ export default async function Home() {
         <section id="embrulhar" className={s.embrulhe}>
           <div className={s.borda} style={{ backgroundImage: 'url(/home/borda-listrado.webp)' }} />
           <div className={s.faixa}>
-            <h2 aria-label="Agora embrulhe um"><span className="computador" aria-hidden="true">Agora embrulhe um</span><span className="celular" aria-hidden="true"><b>Agora</b><b>embrulhe um</b></span></h2>
+            <h2 aria-label="Indique um livro"><span className="computador" aria-hidden="true">Indique um livro</span><span className="celular" aria-hidden="true"><b>Indique</b><b>um livro</b></span></h2>
             <FormularioHome />
           </div>
         </section>
@@ -63,7 +63,7 @@ export default async function Home() {
         <section className={s.conte}>
           <div className={s.faixa}>
             <div>
-              <h2><span>Conta sem</span> <span>contar</span></h2>
+              <h2><span>Poste sem</span> <span>dar spoiler</span></h2>
               <p>Rasgou? Poste no Twitter sem revelar o título. Quem clicar recebe o mesmo pacote, ainda fechado.</p>
             </div>
             <div className={s.cards}>
@@ -80,10 +80,10 @@ export default async function Home() {
         <div className={s.borda} style={{ backgroundImage: 'url(/home/borda-verde.webp)' }} />
         <div className={s.faixa}>
           <div className={s.regras}>
-            <p>Não diga o título. Não ofenda ninguém. Só embrulhe livro que você leu.</p>
+            <p>Não diga o título. Não ofenda ninguém. Só indique livro que você leu.</p>
             <div>
               <p>{process.env.AMAZON_TAG ? 'Os botões de compra levam para a Amazon com link de afiliado. Se você comprar, o site ganha uma comissão. Como um Associado Amazon, ganho com compras qualificadas.' : 'Os botões de compra levam para a Amazon.'}</p>
-              <p className="celular"><Link href="/papeis">Ver meus papéis</Link></p>
+              <p className="celular"><Link href="/papeis">Ver meus livros</Link></p>
             </div>
           </div>
           <p className={s.assinatura} aria-hidden="true"><span>me indica</span> <span>um livro</span></p>

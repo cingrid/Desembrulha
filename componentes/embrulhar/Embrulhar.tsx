@@ -45,7 +45,7 @@ export function Embrulhar() {
         <div className={s.um}>
           <Link href="/" aria-label="Fechar" className="rotulo preto quadrado"><Fechar /></Link>
           <section className={s.folha}>
-            <h1>Que livro você quer passar pra frente?</h1>
+            <h1>Qual livro você indica?</h1>
             <label htmlFor="busca">Título ou autor</label>
             <input id="busca" type="search" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" enterKeyHint="search" placeholder="Comece a digitar" maxLength={100} />
             <ul className={s.achados} aria-busy={estado === 'buscando'}>
@@ -69,10 +69,10 @@ export function Embrulhar() {
             <span className={`rotulo ${s.livroEscolhido}`}><i>{envio.livro.titulo}</i>&nbsp;(só você vê)</span>
           </header>
           <div className={s.etiqueta}>
-            <label htmlFor="resenha">Conte sem dizer o título</label>
+            <label htmlFor="resenha">Sua resenha, sem dizer o título</label>
             <textarea id="resenha" ref={campoResenha} maxLength={MAX_RESENHA} value={envio.resenha} onChange={(e) => envio.setResenha(e.target.value)} onKeyDown={fecharTeclado} data-tamanho={n < 46 ? 'g' : n < 70 ? 'm' : 'p'} aria-describedby="nota" enterKeyHint="done" />
             <p id="nota" role="status">{envio.nota}</p>
-            <input className={s.apelido} aria-label="Seu apelido, se quiser" placeholder="Seu apelido, se quiser" maxLength={MAX_APELIDO} value={envio.apelido} onChange={(e) => envio.setApelido(e.target.value)} onKeyDown={fecharTeclado} autoComplete="off" enterKeyHint="done" />
+            <input className={s.apelido} aria-label="Seu apelido (opcional)" placeholder="Seu apelido (opcional)" maxLength={MAX_APELIDO} value={envio.apelido} onChange={(e) => envio.setApelido(e.target.value)} onKeyDown={fecharTeclado} autoComplete="off" enterKeyHint="done" />
             <input {...campoIsca} ref={envio.sobrenome} />
           </div>
           <fieldset className={s.papeis}>
@@ -86,21 +86,21 @@ export function Embrulhar() {
               ))}
             </div>
           </fieldset>
-          <button type="submit" className={`rotulo preto ${s.deixar}`} disabled={envio.enviando}>{envio.enviando ? 'Embrulhando' : 'Deixar na pilha'}</button>
+          <button type="submit" className={`rotulo preto ${s.deixar}`} disabled={envio.enviando}>{envio.enviando ? 'Embrulhando' : 'Embrulhar o livro'}</button>
         </form>
       )}
 
       {passo === 3 && envio.pronto && (
         <section className={s.tres}>
-          <h1><span>Tá na</span><span>pilha!</span></h1>
+          <h1><span>Livro</span><span>embrulhado!</span></h1>
           <div className={s.pacotinho}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/papeis/${envio.pronto.papel}/livro.webp`} alt="" />
             <span>{envio.pronto.resenha}</span>
           </div>
           <div className={s.acoes}>
-            <Link href={`/p/${envio.pronto.id}/contar`} className={`rotulo preto ${s.chamar}`}>Chamar alguém pra rasgar</Link>
-            <Link href="/pilha" className={`rotulo ${s.pegar}`}>Pegar um pacote</Link>
+            <Link href={`/p/${envio.pronto.id}/contar`} className={`rotulo preto ${s.chamar}`}>Postar no Twitter</Link>
+            <Link href="/pilha" className={`rotulo ${s.pegar}`}>Rasgar um pacote</Link>
           </div>
         </section>
       )}

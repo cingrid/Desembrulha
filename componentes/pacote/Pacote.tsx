@@ -43,7 +43,7 @@ const vibrar = (ms: number | number[]) => { try { navigator.vibrate?.(ms); } cat
 
 async function buscarLivro(id: string): Promise<LivroRevelado> {
   const r = await fetch(`/api/pacotes/${id}/livro`).catch(() => { throw new Error('Sem conexão. Tente de novo.'); });
-  if (!r.ok) throw new Error(r.status === 404 ? 'Este pacote saiu da pilha.' : 'Não deu para abrir. Tente de novo.');
+  if (!r.ok) throw new Error(r.status === 404 ? 'Este pacote não está mais no site.' : 'Não deu para abrir. Tente de novo.');
   const livro: LivroRevelado = await r.json();
   if (livro.capa) new Image().src = livro.capa;
   return livro;
@@ -235,7 +235,7 @@ export const Pacote = memo(function Pacote({ pacote, ativo = true, jaAberto = fa
       onClickCapture={(e) => { if (engolirClique.current) { e.preventDefault(); e.stopPropagation(); engolirClique.current = false; } }}
       onDragStart={(e) => e.preventDefault()}
     >
-      {momento === 'aberto' && <h1 className={s.eraEsse}>Era esse!</h1>}
+      {momento === 'aberto' && <h1 className={s.eraEsse}>O livro é este!</h1>}
       {momento === 'aberto' && livro && <p className={s.qual} aria-hidden="true">{livro.titulo}{livro.autor && <span>{livro.autor}</span>}</p>}
       {!folhaPronta && momento !== 'aberto' && <div className={s.fundo} />}
       <div ref={vagaSobra} className={s.vaga} />
@@ -277,7 +277,7 @@ export const Pacote = memo(function Pacote({ pacote, ativo = true, jaAberto = fa
             </div>
           )}
           <div className={s.linha}>
-            <Link className={`rotulo amarelo ${s.contar}`} href={`/p/${pacote.id}/contar`}>Contar no Twitter</Link>
+            <Link className={`rotulo amarelo ${s.contar}`} href={`/p/${pacote.id}/contar`}>Postar no Twitter</Link>
             {aoPedirOutro
               ? <button type="button" className={`rotulo ${s.outro}`} onClick={aoPedirOutro}>Outro pacote</button>
               : <Link className={`rotulo ${s.outro}`} href="/pilha">Outro pacote</Link>}

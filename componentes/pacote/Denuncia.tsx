@@ -25,7 +25,7 @@ export function Denuncia({ pacote }: { pacote: string }) {
         <div>
           <h2>{feito ? 'Denúncia guardada' : 'O que tem de errado?'}</h2>
           {feito
-            ? <p>O pacote sai da pilha quando três pessoas diferentes denunciam.</p>
+            ? <p>O pacote sai do site quando três pessoas diferentes denunciam.</p>
             : MOTIVOS.map(([v, t]) => <button key={v} type="button" className="rotulo preto" disabled={estado === 'enviando'} onClick={() => enviar(v)}>{t}</button>)}
           {!feito && estado !== 'escolher' && estado !== 'enviando' && <p role="alert">{estado}</p>}
           <button type="button" className="rotulo" onClick={() => janela.current?.close()}>Fechar</button>

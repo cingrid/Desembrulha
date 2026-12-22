@@ -43,7 +43,7 @@ export function Contar({ pacote }: { pacote: PacoteFechado }) {
       <div className={s.borda} />
       <Link href={meu ? '/pilha' : `/p/${pacote.id}`} aria-label="Voltar" className={`rotulo preto quadrado ${s.voltar}`}><Voltar /></Link>
       <div className={s.corpo}>
-        <h1><span>Conta sem</span> <span>contar</span></h1>
+        <h1><span>Poste sem</span> <span>dar spoiler</span></h1>
         <div className={s.card}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {cards.map((c) => <img key={c} src={`/cards/${c}.jpg`} alt="" width="1200" height="628" style={{ opacity: c === card ? 1 : 0 }} />)}

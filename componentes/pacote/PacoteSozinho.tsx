@@ -17,7 +17,7 @@ export function PacoteSozinho({ pacote, card, por }: { pacote: PacoteFechado; ca
   if (memoria && jaAberto === null) setJaAberto(memoria.rasgados.some((r) => r.pacote === pacote.id));
 
   const quem = por ? `@${por}` : 'Alguém';
-  const convite = card && (card === 'embrulhei' ? `${quem} embrulhou este livro pra você.` : `${quem} já sabe que livro é esse. Você não.`);
+  const convite = card && (card === 'embrulhei' ? `${quem} indicou este livro pra você.` : `${quem} já sabe que livro é esse. Você não.`);
 
   return (
     <main className={s.tela}>
@@ -29,7 +29,7 @@ export function PacoteSozinho({ pacote, card, por }: { pacote: PacoteFechado; ca
       {!convite && momento === 'fechado' && !jaAberto && (
         <header className={s.topo}>
           <Marca />
-          <nav><Link href="/papeis" className="rotulo topo-link computador">Meus papéis</Link><Link href="/mural" className="rotulo topo-link">Ver todos</Link></nav>
+          <nav><Link href="/papeis" className="rotulo topo-link computador">Meus livros</Link><Link href="/mural" className="rotulo topo-link">Ver todos</Link></nav>
         </header>
       )}
     </main>

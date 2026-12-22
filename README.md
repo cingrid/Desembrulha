@@ -50,7 +50,7 @@ O projeto `desembrulha` da Vercel está ligado a este repositório. Cada envio p
 - O título não vai para o navegador na página fechada nem no post. Ele só é pedido quando o pacote está na frente da pessoa.
 - A resenha tem de 10 a 110 letras, não pode ter o título e não pode ter link. O navegador avisa e o servidor confere de novo.
 - Cada pessoa pode embrulhar 20 livros por hora.
-- Um pacote sai da pilha quando três pessoas diferentes denunciam.
+- Um pacote sai do site quando três pessoas diferentes denunciam.
 - Só entram capas da Open Library e do Google Books.
 
 ## Celular, tablet e PC

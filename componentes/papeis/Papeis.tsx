@@ -15,12 +15,12 @@ export function Papeis() {
     <main className={s.tela}>
       <header>
         <Marca />
-        {memoria && <span className={`rotulo amarelo ${s.conta}`}>{lista.length} {lista.length === 1 ? 'papel' : 'papéis'}</span>}
+        {memoria && <span className={`rotulo amarelo ${s.conta}`}>{lista.length} {lista.length === 1 ? 'livro' : 'livros'}</span>}
       </header>
       {memoria && lista.length === 0 ? (
         <section className={s.vazio}>
-          <h1><span>Nenhum</span> <span>papel ainda</span></h1>
-          <p>Cada pacote que você rasga deixa um pedaço de papel aqui, com o nome do livro.</p>
+          <h1><span>Nenhum</span> <span>livro ainda</span></h1>
+          <p>Os livros que você descobrir ficam guardados aqui.</p>
           <Link href="/pilha" className={`rotulo preto ${s.cta}`}>Rasgar um pacote</Link>
         </section>
       ) : (
@@ -37,7 +37,7 @@ export function Papeis() {
               </li>
             ))}
           </ul>
-          <p className={s.aviso}>Seus papéis ficam só neste aparelho. Se você limpar os dados do navegador, eles somem.</p>
+          <p className={s.aviso}>Esta lista fica só neste aparelho. Se você limpar os dados do navegador, ela some.</p>
           <Link href="/pilha" className={`rotulo preto ${s.cta}`}>Rasgar mais um</Link>
         </>
       )}
